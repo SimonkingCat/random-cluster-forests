@@ -1,0 +1,5 @@
+/build.*/
+/checks/__pycache__/
+*.olean
+*.ilean
+.DS_Store
