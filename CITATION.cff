@@ -1,7 +1,8 @@
 cff-version: 1.2.0
 message: "Please cite the research preprint below when referring to this work."
 type: software
-title: "Verification code for An ordered forest representation for random-cluster partitions and a sharp three-point inequality"
+version: "2.0.0"
+title: "Verification code for Forest representations and four-point inequalities for random-cluster connectivity below one"
 authors:
   - family-names: Niu
     given-names: Junbo
@@ -12,8 +13,8 @@ preferred-citation:
   authors:
     - family-names: Niu
       given-names: Junbo
-  title: "An ordered forest representation for random-cluster partitions and a sharp three-point inequality"
+  title: "Forest representations and four-point inequalities for random-cluster connectivity below one"
   year: 2026
   month: 12
-  notes: "Research preprint. Not peer reviewed."
+  notes: "Version 2. Research preprint. Not peer reviewed."
   url: "https://github.com/SimonkingCat/random-cluster-forests/blob/main/paper/forests.pdf"

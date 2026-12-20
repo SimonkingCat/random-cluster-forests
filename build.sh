@@ -6,7 +6,7 @@ out=$(mktemp -d "./build.XXXXXX")
 echo "Building in $out"
 export SOURCE_DATE_EPOCH=1797724800
 export FORCE_SOURCE_DATE=1
-cp paper/forests.tex paper/references.bib "$out/"
+cp paper/forests.tex paper/connectivity.tex paper/gains.tex paper/references.bib "$out/"
 (
     cd "$out"
     run_tex() {

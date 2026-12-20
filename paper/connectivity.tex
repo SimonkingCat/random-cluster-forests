@@ -1,0 +1,453 @@
+\section{Two cross-pairings and a chain of networks}\label{sec:chain}
+
+Give each network a left pair $(a,b)$ and a right pair $(c,d)$, ordered
+within each pair. Write $J_+$ for the indicator of the exact partition
+$ac\mid bd$ on the four marks, and $J_-$ for $ad\mid bc$. Equivalently,
+the left endpoints are in distinct components and the right endpoints
+occupy these two components in the indicated order. This convention also
+applies after contracting vertices. Set
+\[
+ \begin{gathered}
+ p=\E X,\quad s=\E Y,\quad r=\E XY,\quad C=r-ps,\quad U=p+s-r,\\
+ j_\pm=\E J_\pm,\quad j=j_++j_-,\quad \omega=j_+-j_- .
+ \end{gathered}
+\]
+Here $J=J_++J_-$ is a new indicator local to this section.
+
+\begin{mainthm}[Chains]\label{thm:chain}
+Take disjoint networks with four distinct marks and at most nine vertices
+each. Identify the right pair of each network with the left pair of its
+successor, in either order, making no other identifications. For the two
+outer pairs, including the case of a single network,
+\begin{align}
+ C&\ge Uj+4j_+j_-,\label{eq:lower}\\
+ k(C+Uj)&\le 2j(1-j)+4j_+j_- .\label{eq:upper}
+\end{align}
+Both inequalities hold for all positive activities and $0<q<1$.
+\end{mainthm}
+
+We may replace each edge by an arbitrary network meeting the rest only
+at its two ends. If its unnormalized free masses for connection and
+separation are $Z_C,Z_D$, the effective activity is $qZ_C/Z_D$.
+Indeed, identifying the ends with two exterior vertices removes two
+components except when both sides connect the ends, when it removes
+one. This gives the same relative weights as the effective edge.
+In the forest limit the ratio of the corresponding forest masses alone
+is the effective activity, since simultaneous connection creates a cycle.
+Zero effective activities mean deletions. The substitution applies to all
+our connectivity conclusions on the original marks.
+
+\subsection{The composition calculation}
+This calculation builds on the real-weight gluing criterion in~\cite{Stationary} and Kuprel's
+two-copy calculation~\cite{Kuprel}. Put
+\[
+ F=j-kC,\qquad W=(1-kU)j,\qquad a_0=j^2,\quad t=\omega^2,\quad b_0=a_0-t.
+\]
+As $j\le1-U$, we have $0\le t\le a_0\le W$. The two bounds are equivalent to
+\begin{equation}\label{eq:interval}
+             a_0+t-W\le F\le W-kb_0.
+\end{equation}
+For two networks use subscripts $1,2$ in place of $0$ on $a_0,b_0$.
+Sample them independently, then reweight by $1-kY_1X_2$, with normalizer
+$z=1-ks_1p_2$. This is the component count at the common pair. The new
+indicators are $X_1+J_1X_2$ and $Y_2+Y_1J_2$. A cross-pairing requires
+a cross-pairing in both networks, with the two permutations composed.
+Thus, with primes for the output,
+\[
+ \begin{aligned}
+ zp'&=p_1+(j_1-kr_1)p_2,& zs'&=s_2+(j_2-kr_2)s_1,\\
+ zr'&=p_1s_2-kr_1r_2+r_1j_2+j_1r_2,& zj'&=j_1j_2 .
+ \end{aligned}
+\]
+Substitution gives $z^2F'=F_1F_2$, $z^2a'_0=a_1a_2$ and $z^2t'=t_1t_2$.
+Joint failure of both queries in both networks implies failure at the
+outer pairs, whence
+\[
+ z^2 W'\ge j_1j_2\{qz+k(1-U_1)(1-U_2)\}\ge W_1W_2 .
+\]
+The last difference is $qk j_1j_2(U_1U_2-s_1p_2)$.
+
+Write $l_i=a_i+t_i-W_i$ and $h_i=W_i-kb_i$. Then $|F_i|\le h_i$, and
+\[
+ W_1W_2-k(a_1a_2-t_1t_2)-h_1h_2
+ =k\{b_1(W_2-a_2)+b_2(W_1-a_1)+q b_1b_2\}\ge0 .
+\]
+For the other bound minimize $F_1F_2+W_1W_2-a_1a_2-t_1t_2$ at the
+corners. At $(l_1,l_2)$ and $(l_1,h_2)$ respectively it equals
+\[
+ \begin{aligned}
+ &(W_1-a_1)(W_2-t_2)+(W_2-a_2)(W_1-t_1),\\
+ &(a_1+t_1)(W_2-a_2)+(a_2-t_2)\{qt_1+k(W_1-a_1)\}.
+ \end{aligned}
+\]
+The transposed case follows by symmetry and $h_i\ge t_i$ handles the
+last corner. This proves closure of~\eqref{eq:interval} at real activities.
+
+\subsection{A finite calculation for a single network}\label{sec:pairtest}
+We give details because some individual coefficients of the stronger
+inequalities have the wrong sign. Take independent red and blue samples,
+denoted by subscripts $R,B$. Write $\sigma=J_+-J_-$, $I=X\lor Y$ and set
+\[
+ \begin{aligned}
+ D&=(X_R-X_B)(Y_R-Y_B),& M&=J_R I_B+J_B I_R,\\
+ A&=2J_RJ_B,& B_0&=2\sigma_R\sigma_B,\\
+ L&=D-M-A+B_0,& H&=2(J_R+J_B)-k(D+M)-A-B_0 .
+ \end{aligned}
+\]
+Their last two expectations are twice the lower and upper slacks
+in~\eqref{eq:lower} and~\eqref{eq:upper}, respectively.
+
+Start with singleton vertices. Merge any two current blocks joined by
+at least one red and at least one blue edge. The final partition $\pi$
+is unique. Every intermediate block refines any possible final partition,
+by induction on the merges. Each block is connected in both colours.
+Let $R(B)$ sum the activity products of all pairs on the induced graph on
+$B$ that merge to one block, squaring the activity of each edge used twice. Set
+$R_\pi=\prod_{B\in\pi}R(B)$ and
+$w_{AB}=\prod_{e\in E(A,B)}(1+v_e)-1$ for distinct blocks.
+Between two final blocks at most one colour occurs. Conversely internal
+mergers together with any such colouring give exactly $\pi$. For
+$P=L,H$ or $D$ and the original partition function $Z$ we have
+\begin{equation}\label{eq:collapse}
+ Z^2\E P=\sum_{\pi}R_\pi\sum_{S}w^S T_P(S),\qquad
+ T_P(S)=\sum_{R\sqcup B=S}q^{c(R)+c(B)}P(R,B).
+\end{equation}
+Here $S$ is a simple graph on the blocks, $c$ includes isolates and
+the marks descend to blocks. A constant query gives zero. If the pairs
+coincide, direct substitution gives $L=0$ and $H\ge0$.
+
+For each simple graph and each unordered choice of two distinct unordered
+pairs we count complementary colourings by the two current component
+partitions. Each edge updates either partition by joining its ends,
+adding multiplicities when states coincide. The sum of multiplicities
+must be $2^{|S|}$. After factoring the lowest common power of $q$, we
+test a polynomial $P$ of degree at most $d$ on $[l,h]$ by checking that
+\[
+             (1+y)^d P\big((l+hy)/(1+y)\big)
+\]
+has nonnegative coefficients, clearing positive denominators.
+This suffices by $y\ge0$ and continuity. The first test uses $[0,1]$.
+The two programs in \texttt{checks/chain} use partition counting and,
+for the exceptions and their neighbours, direct enumeration.
+
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+Vertices & Graphs & Pair choices over graphs & Lower exceptions & Upper exceptions\\
+\midrule
+3--5 & 49 & 1,707 & 0 & 0\\
+6 & 156 & 16,380 & 0 & 3\\
+7 & 1,044 & 219,240 & 0 & 42\\
+8 & 12,346 & 4,666,788 & 1 & 399\\
+9 & 274,668 & 173,040,840 & 11 & 4,173\\
+\midrule
+Total & 288,263 & 177,944,955 & 12 & 4,617\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All exceptions have four distinct marks. For the twelve lower exceptions
+the same test passes on $L+A-B_0=D-M$. Since $M$ and $A-B_0$ are
+pointwise nonnegative we record the following consequence separately.
+\begin{lemma}\label{lem:nine}
+For every simple support on at most nine vertices, including shared
+endpoints, $T_D(S)\ge0$ throughout $0<q<1$.
+\end{lemma}
+
+\subsection{Paying for the exceptions}\label{sec:pay}
+Fix one of the two inequalities and suppress its subscript on $T$.
+For each exceptional support $S$ on $n$ blocks, consider edges $e$ from
+a mark to an unmarked vertex of degree at least two, with no common
+neighbour of the ends. Keep $e$ if both $T(S-e)$ and $T(S/e)$ are
+nonzero and pass the interval test. Among 36,746 candidates, 33,131
+are kept. Write $r_S$ for their number at $S$, which is always positive.
+Use one representative and one transport to it for each labelled term.
+
+For $D_e=S-e$, let $d_e$ count the missing marked-to-unmarked edges in
+$D_e$ with nonisolated unmarked end and no common neighbour, whose
+addition gives an exceptional \emph{profile}. This profile consists of
+the side of the inequality, edge count, count of edges between marks
+and the separate sorted degree lists of marks and other vertices.
+Set $u_n=2^{10-n}-1$. The exact test in \texttt{verify.py} bisects
+$[0,1]$ until on each subinterval it certifies at least one of
+\begin{equation}\label{eq:pay}
+ T(S)\ge0,\qquad
+ 4r_S^2 T(D_e)T(S/e)-d_e u_n T(S)^2\ge0 .
+\end{equation}
+Common powers of $q$ cancel before testing. The program checks their
+exponents. There are 5,114 distinct polynomial tests after caching,
+with at most four bisections along a branch.
+
+Indeed, to each such edge allocate the two nonnegative amounts
+\[
+ R_\pi w^{D_e}\frac{T(D_e)}{d_e},\qquad
+ R_\pi w^{D_e}w_e^2\frac{T(S/e)}{u_n}.
+\]
+Their sum is at least $R_\pi w^S\max(0,-T(S))/r_S$ by
+\eqref{eq:pay} and the arithmetic--geometric mean inequality.
+The first allocation uses each deletion term at most $d_e$ times,
+since adding the missing edge determines the labelled source.
+For the second, merge the two blocks $A,B$ at $e$. We have
+\[
+ R(A)R(B)w_{AB}^2\le R(A\cup B),\qquad
+ w_{AL}+w_{BL}\le w_{A\cup B,L}.
+\]
+The first follows by merging last across the two colours. In the second,
+each neighbour $L$ attaches to at most one side before merging.
+Expanding the product over neighbours thus covers all assignments for
+a fixed split. On $n-1$ blocks of total size at most nine the number
+of unordered binary splits is bounded by
+$\sum_B(2^{|B|-1}-1)\le u_n$, by concentrating the excess size in one
+block. Finally the 858 deletion profiles and 1,140 contraction profiles
+are disjoint, as checked directly. Each allocated term passed its own
+test, so none is an exceptional source. This proves both inequalities
+after summation in~\eqref{eq:collapse} and completes
+Theorem~\ref{thm:chain}.
+
+\section{Ordinary covariance on finite graphs}\label{sec:finite}
+\begin{mainthm}\label{thm:finite}
+For arbitrary positive edge activities and $0<q<1$,
+\eqref{eq:question} holds if $|V|\le10$ or $|E|\le19$.
+\end{mainthm}
+
+We give the reductions that make the finite verification possible.
+We use the incident comparison of Liu~\cite{Liu} and the local
+restrictions on a stationary counterexample in the discussion
+by Magicalliuning~\cite{Triangle}.
+
+\subsection{At an interior minimum}
+Adding a root $o$ to $G$, put $x_i=\prod_{e:oi}(1+v_e)^{-1}$.
+Conditioning on the components off $o$ shows that the probability that
+$b$ misses $o$ is $N_{\{b\}}^G(x)/F_G(x)$. This ratio is nondecreasing
+in each $x_i$. Indeed,
+\[
+ \frac{F_G(x[\{i\}])}{F_G(x)}
+ =1+\frac{k}{q}\frac{N_{\{i\}}^G(x)}{F_G(x)} .
+\]
+Divide~\eqref{eq:marked} by $F_G$ and telescope $F_G(x[T])/F_G(x)$
+as a product of these ratios with successive coordinates zeroed.
+Each term carries a factor $x_T$ of positive degree. Iterating the
+resulting equations from zero for the singleton ratios therefore
+stabilizes every Taylor coefficient, with all coefficients nonnegative.
+On the unit cube every iterate is bounded by the actual positive
+solution. The series consequently converges there. On a ray from zero
+it agrees with the rational function near zero, hence up to the open
+endpoint by analyticity and at the endpoint by monotone convergence
+and continuity. Thus increasing an activity incident to a query endpoint
+can only increase its connection probability.
+
+For queries sharing a vertex, condition on an edge incident to that
+vertex. Both conditional increments are nonnegative by this comparison
+at activity zero and infinity. Deletion and contraction retain a shared
+vertex or make a query constant. Induction and total covariance prove
+the assertion in this case, with isolated shared vertices immediate.
+
+Suppose now a counterexample exists in either class. Fix $q$ and
+minimize the number of edges, discarding isolated unmarked vertices.
+The graph is connected by factorization over components. Loops can
+be dropped and parallel edges combined. Minimize $C$ over compactified
+activities $v_e/(1+v_e)\in[0,1]$. The boundary gives proper minors,
+so a negative minimum is interior. For each edge the product of the
+increments of the two queries is strictly negative by total covariance,
+since each conditional covariance is nonnegative. Consequently the
+two activity derivatives have strictly opposite signs. Colour edges
+by the sign of the derivative of $p$.
+
+There is no edge between different query pairs, by incident comparison.
+For an edge added between $a,b$ with $u=v_e/q$, direct conditioning
+gives, in the notation of the graph before addition,
+\[
+ C_{\rm new}\{1+u(1-kp)\}^2=(1+qu)C+u(1-p)j .
+\]
+The extra connection of $c,d$ when $a,b$ are joined occurs precisely
+on a cross-pairing. The formula excludes this edge, and likewise $cd$.
+Thus the four marks form an independent set and their incident stars
+have prescribed colours, opposite for the two pairs. A marked leaf
+can be moved to its neighbour, multiplying the covariance by the
+probability of the leaf edge, independently open with probability
+$v_e/(q+v_e)$. Unmarked leaves and degree-two vertices are removed by
+two-terminal reduction or deletion. Thus marks have degree at least
+two and other vertices degree at least three.
+
+\begin{lemma}\label{lem:colours}
+Every triangle and every unmarked degree-three star is monochromatic.
+There are at least two unmarked vertices of degree at least four.
+\end{lemma}
+\begin{proof}
+Freeze $p,s,C$ at the minimum and use variable activities $v'$ to form
+\[
+ f(v')=\sum_A q^{|\cC(A)|}(v')^A\big((X-p)(Y-s)-C\big).
+\]
+Then $f/Z'=C'-C+(p'-p)(s'-s)$, so $f=f_i=0$ at the minimum.
+For two distinct variables $i,j$, positivity of the Hessian of $C$
+there gives
+\[
+ \left| f_{ij}/Z-p_i s_j-p_j s_i\right|
+       \le 2\sqrt{p_i s_i p_j s_j}.
+\]
+Here subscripts denote derivatives and $f_{ii}=0$. Thus $f_{ij}$ has
+sign opposite to $p_i p_j$ unless it vanishes. If it vanished,
+multiaffinity would give $f=0$ on the entire two-variable square.
+The original $p$ is a weighted average of its four corner values by
+conditioning on the two edges. Somewhere on the connected boundary
+$p'=p$, forcing $C'=C<0$ on a proper minor, a contradiction.
+
+With other variables fixed, a triangle contributes a polynomial of the
+form $f_0+\text{linear terms}+f_*(xy+xz+yz+xyz)$, since two or three
+edges induce the same partition. All mixed derivatives have the same
+sign. An unmarked three-star gives
+\[
+ f=f_0(q+x+y+z)+f_{12}xy+f_{13}xz+f_{23}yz+f_*xyz.
+\]
+Using $f=f_x=f_y=f_z=0$ yields $xy f_{xy}=(q+z)f_0$ and its permutations.
+In either case the three pairwise sign products must agree, proving
+monochromaticity. Both colours occur. If only one vertex saw both,
+the two colour subgraphs would meet there alone. The random-cluster
+law would factor over this one-vertex union and each query would be
+determined by its own colour, giving zero covariance. Thus at least two
+vertices see both colours, proving the degree assertion.
+\end{proof}
+With $n$ vertices and $m$ edges we obtain $2m\ge 3n-2$. In particular
+$m\le19$ implies $n\le13$.
+
+\subsection{Reducing coefficients and enumerating supports}
+Expand $2Z^2 C$ in the activities, now \emph{before} the merging in
+\eqref{eq:collapse}. Each edge is absent, doubled or used once.
+Delete absent edges and contract doubled edges in both colours.
+A coefficient is then exactly $T_D$ on the remaining multigraph.
+Apply the following rules, always taking positive combinations.
+\begin{itemize}
+\item A loop multiplies the answer by two. A parallel family of $h>1$
+single edges can be monochromatic, giving one ordinary edge, or mixed,
+giving $2^h-2$ copies of its contraction.
+\item An unmarked isolate or leaf contributes a factor $q^2$ or $2q$.
+At an unmarked vertex of degree two, the two mixed assignments delete
+the vertex and both edges. The two monochromatic assignments give a
+series edge with a factor $q$ from the isolated vertex of the other colour.
+\item An isolated mark makes a query constant. At a leaf used in just
+one query, move its mark to the neighbour and multiply by $q$. Indeed,
+summing over the leaf colour replaces the difference of that query by
+the corresponding difference at the neighbour. At a shared leaf both
+queries fail in the other colour, giving $D\ge0$ pointwise.
+Coincident queries also give $D\ge0$.
+\end{itemize}
+These operations never increase either size parameter. The remaining
+simple supports have marked degree at least two and other degrees at
+least three. Lemma~\ref{lem:nine} handles orders through nine.
+
+At order ten and at least nineteen edges no vertex could have been
+lost. In the edge-bounded case a loss would leave at most eighteen
+edges. Thus the four marks are independent. The incident edges of each
+mark have one colour, and each surviving triangle still has one colour.
+Unite edges forced equal by these constraints. A class meeting three
+marks is impossible for every pairing. We impose no star condition at
+new degree-three vertices here. At order ten through eighteen edges we
+allow arbitrary marks, including a shared endpoint.
+
+At orders eleven to thirteen only the edge bound applies. With exactly
+nineteen edges the support is the original graph, so we also unite the
+edges at each unmarked degree-three vertex and require at least two
+unmarked vertices of degree at least four. With fewer edges, order
+thirteen still has independent marks. Identifying two distinct marks
+requires eliminating at least two vertices and at least two edges,
+because the original marks were independent. Thus three marks need
+only be tested at order eleven through seventeen edges. We allow all
+edges among the marks at orders eleven and twelve with four marks and
+at most eighteen edges.
+
+\begin{center}\small
+\begin{tabular}{rrlr}
+\toprule
+Order & Edges & Restrictions in addition to degree bounds & Query tests\\
+\midrule
+10 & $\le18$ & Arbitrary pairs & 91,920,648\\
+10 & $\ge19$ & Independent marks, triangles and marked stars & 7,036,239\\
+11 & $\le17$ & Three marks & 2,140,773\\
+11 & $\le18$ & Four marks, independent & 11,634,033\\
+11 & $\le18$ & Four marks, at least one bond between marks & 61,855,101\\
+12 & $\le18$ & Four marks, unrestricted & 16,500,042\\
+13 & $\le18$ & Four marks, independent & 119,496\\
+11 & 19 & Triangle and star tests of Lemma~\ref{lem:colours} & 20,197,077\\
+12 & 19 & Same & 17,745,996\\
+13 & 19 & Same & 818,679\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For completeness, \texttt{atlas.cpp} extends a graph by one vertex of
+minimum degree. Its degree is at most the preceding minimum plus one,
+and equality requires joining every previous minimum-degree vertex.
+Every graph has such a deletion. Canonicalization refines cells by
+neighbour counts and individualizes vertices in unresolved cells,
+omitting equivalent twins. Every code is a relabelling of its input.
+The order-ten list has 12,005,168 entries. Above ten we generate the
+induced graphs on unmarked vertices and on marks separately, then choose
+the neighbourhood of each mark among unmarked vertices. The programs
+discard equivalent tuples under automorphisms of the two induced
+graphs and prune when remaining degrees cannot fit the edge budget.
+Each retained three- or four-mark set gives three query choices.
+
+For each row \texttt{checks/finite} runs the two-partition count of
+Section~\ref{sec:pairtest} with $D$ alone. The frontier implementation records one power of $q$ when an
+edge joins vertices already connected in its colour. This counts
+$\nu(R)+\nu(B)=|S|-2n+c(R)+c(B)$, changing the polynomial only by
+a common power of $q$. An unmarked vertex can then be forgotten after
+its last edge, preserving the induced partitions on the active vertices. The ten rows account for 229,968,084 query tests. All interval tests on $[0,1]$ pass. This excludes
+the negative minimum and proves Theorem~\ref{thm:finite}.
+In particular the conclusion passes to the unrooted forest law by
+$v_e=qw_e$ and $q\downarrow0$.
+\subsection{A restriction on joint partition weights}\label{sec:five}
+Let $X=\ind_{\{u\sim v\}}$ and let $E$ mean that $c,d$ are connected in
+a component avoiding both $u,v$. For any finite graph,
+\begin{equation}\label{eq:avoid}
+                         \cov(X,\ind_E)\le0 .
+\end{equation}
+Here is a direct argument. Wiring $u,v$ together cannot decrease the
+probability of $E$, with avoidance read at the wired vertex. Induct on
+the edge count and expose an edge touching $u$ or $v$. With no such
+edges equality holds. Its open probabilities before and after wiring
+satisfy $\alpha\ge\beta$. Indeed, off this edge the connection probability
+$p$ of its endpoints increases on wiring by incident comparison, and
+the open odds are $(v_e/q)(1-kp)$. This also applies to an edge becoming
+a loop. Conditional on either state, deletion or contraction commutes
+with wiring. The conditional probabilities $x_i,y_i$ of $E$ before and
+after wiring therefore satisfy $x_i\le y_i$ by induction, with collision
+of a mark with the forbidden set giving zero. Also $y_1\le y_0$ since
+after wiring the avoidance probability is $N_{\{c,d\}}/F$ at the
+root variables, nondecreasing in those variables by~\eqref{eq:marked}
+and the telescope above. Thus
+\[
+ (1-\alpha)x_0+\alpha x_1\le(1-\alpha)y_0+\alpha y_1
+                         \le(1-\beta)y_0+\beta y_1.
+\]
+Wiring reweights by $1-kX$ up to a constant and preserves the indicator
+of $E$. Rearrangement proves~\eqref{eq:avoid}.
+
+For example, consider a candidate boundary law on $(b,u,v,c,d)$ at
+$q=1/2$. Start with no cross connections from $b,u,v$ to $c,d$.
+In the order $000,001,010,011,012$ of the first three marks (equal
+digits mean the same block), assign masses $A=(7,2,2,2,2)$ for each
+partition of $c,d$. Take a signed perturbation $D=(1,-1,-1,4,-3)$
+when $c,d$ are together and its negative otherwise. For each of the six
+cross edges let $T_e$ merge its endpoint blocks, multiplying the mass
+by two if distinct. Consider
+\[
+ H_N=N^2 A+N\left(D+2\sum_e T_e A\right)
+          +2\sum_e T_eD+4\sum_{\{e,f\}}T_eT_f A .
+\]
+The last sum uses unordered distinct edges. For real $N\ge3000$ the
+52 entries are nonnegative, as verified by expansion in $N-3000$.
+After ignoring $b$, summation gives the following masses.
+\[
+\begin{array}{c|rrrr}
+ &Z& X&E& X\cap E\\\hline
+ N^2&30&18&15&9\\
+ N&720&432&32&21\\
+ 1&5544&3960&104&80
+\end{array}
+\]
+Consequently $Z^2\cov(X,\ind_E)=(54N-7680)N^2+2376N+31680>0$.
+Equation~\eqref{eq:avoid} excludes this entire family and, by continuity,
+each of its members from the closure of realizable laws, regardless of
+the number of hidden vertices. It supplies no counterexample to
+\eqref{eq:question}.

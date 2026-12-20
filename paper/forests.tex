@@ -1,18 +1,18 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
 \usepackage[width=157mm,height=243mm,top=26mm,headheight=14pt,footskip=24pt]{geometry}
 \usepackage{fancyhdr,xcolor}
 \definecolor{ink}{HTML}{17364D}
 \definecolor{teal}{HTML}{006D63}
 \usepackage[colorlinks,linkcolor=ink,citecolor=teal,urlcolor=teal,
  pdfauthor={Junbo Niu},
- pdftitle={An ordered forest representation for random-cluster partitions and a sharp three-point inequality},
+ pdftitle={Forest representations and four-point inequalities for random-cluster connectivity below one},
  pdfsubject={Probability and combinatorics. Research preprint.}]{hyperref}
 \ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
 \ifdefined\pdftrailerid\pdftrailerid{}\fi
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\itshape\color{ink} Random-cluster partitions and weighted forests}
+\fancyhead[L]{\small\itshape\color{ink} Random-cluster connectivity and weighted forests}
 \fancyhead[R]{\small Junbo Niu\qquad\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \raggedbottom
@@ -41,26 +41,27 @@
 \begin{document}
 \thispagestyle{plain}
 \begin{center}
-{\LARGE\bfseries\color{ink}An ordered forest representation for\\[3pt]
-random-cluster partitions and a sharp\\[3pt]
-three-point inequality\par}
+{\LARGE\bfseries\color{ink}Forest representations and four-point inequalities\\[3pt]
+for random-cluster connectivity below one\par}
 \vspace{8pt}
 {\large\bfseries Junbo Niu\par}
 \vspace{3pt}
-{\small 20 December 2026 \quad$\cdot$\quad Research preprint \quad$\cdot$\quad Not peer reviewed}
+{\small 20 December 2026 \quad$\cdot$\quad Version 2 \quad$\cdot$\quad Research preprint, not peer reviewed}
 \end{center}
 \begin{abstract}
-For the free random-cluster measure with $0<q<1$, we give a sequential
-construction of the entire partition into open clusters. Each step chooses a
-connected group of vertices and at most one earlier group as its parent.
-Independently retaining the parent edges with probability $1-q$ recovers
-the partition law. For two connectivity events the contribution of the
-retention variables to the covariance is nonnegative and admits an exact
-formula in terms of the first group. The covariance over group and parent choices remains to be controlled.
-Under the scaling $v_e=q w_e$, the construction converges
-to a path exploration of a weighted unrooted forest. For that forest law we
-prove $P(a\sim b\sim c)^2\le P(a\sim b)P(b\sim c)P(c\sim a)$ and characterize
-equality by a common separating vertex.
+For the free random-cluster measure with $0<q<1$, are two pairwise
+connectivity events always nonnegatively correlated? We construct the
+cluster partition by independently thinning a random forest of connected
+groups and identify the covariance left after this thinning. For arbitrary
+positive edge activities we prove the conjectured sign on graphs with at
+most ten vertices or at most nineteen edges. We prove stronger bounds
+involving both cross-pairings on arbitrarily long chains of blocks with
+at most nine vertices each. In the weighted unrooted forest limit, the
+lower bound holds for arbitrarily many pieces meeting in four terminals,
+with at most six additional vertices per piece. The proofs combine exact
+finite computations with composition rules. We also prove a sharp
+three-point inequality for weighted forests and characterize equality.
+The general four-point questions remain open.
 \end{abstract}
 
 \section{Connectivity and the two forest laws}\label{sec:intro}
@@ -123,9 +124,19 @@ component of $G-m$ contains at most one of the remaining marked vertices.
 If the marks span several components, both sides vanish. The constant one is sharp.
 \end{mainthm}
 
+The four-point results have different scopes. Theorem~\ref{thm:chain}
+keeps track of the two ways in which both queries can fail while
+their endpoints occupy the same two components. This gives an interval
+preserved by gluing at a pair. Theorem~\ref{thm:finite} establishes
+\eqref{eq:question} for arbitrary graphs within either size bound.
+Section~\ref{sec:five} rules out a family of candidate boundary laws.
+Theorem~\ref{thm:parallel} treats four common terminals in the forest
+limit. Its proof includes a determinant inequality for arbitrary cycle
+gains on eight vertices and a one-coordinate consequence on nine.
+
 \topic{Relation to previous work}
 The site polynomial used below appears in the positive-pressure argument of
-OpenAI~\cite[Section 3.1]{OpenAI}. We use two parts of Liu's
+OpenAI~\cite[Section 3.1]{OpenAI}. We use several results from Liu's
 report~\cite{Liu}. In the part on separate components and marked expansions,
 equations (3)--(5) provide the nonnegative coefficients for a single marked
 set. We give their short derivation and use them to replace a whole open
@@ -136,6 +147,17 @@ discriminant directly. To determine equality we vary the coefficients of
 the differential operators while keeping the Laplacian fixed. This yields
 a propagation rule for zeros along the edges of $G$. See also Purbhoo's
 matrix version of the stability argument~\cite[Lemma 5.1]{Purbhoo}.
+
+For the unrooted forest law, Schubr~\cite{SchubrSmall} obtained a
+coefficientwise result through ten vertices. Schubr~\cite{Schubr}
+also proved a coefficientwise correlation bound when each component
+off the four terminals has size at most three, and a real-weight
+bound allowing larger components if they miss a terminal.
+Theorem~\ref{thm:parallel} controls both cross-pairings at real
+weights and allows components of size six even when they meet all four
+terminals. Our positive-$q$ arguments use the two-terminal comparison
+discussed in~\cite{Stationary,Kuprel}. Our forest arguments also use
+Liu's exterior-power and cycle-gain results~\cite{Liu}.
 
 \section{From a marked set to one whole component}\label{sec:marked}
 Let $\rho_G$ be independent bond percolation with edge probabilities
@@ -449,7 +471,6 @@ separately. Consequently
 This example concerns the set function on all nonempty labels. It makes
 no assertion about the sign of the averaged remainder.
 
-\newpage
 \section{The limit of the ordered construction}\label{sec:limit}
 We now connect the forest on groups to the ordinary forest on the original
 vertices. In this section $v_e=q w_e$. For $S\ne\varnothing$, let $G/S$
@@ -517,7 +538,6 @@ taking the edge $ba$, and taking the path $b,c,a$ are respectively
 $3/7$, $3/7$ and $1/7$.
 \end{example}
 
-\newpage
 \section{Three-point connectivity in unrooted forests}\label{sec:three}
 Let $M$ be the weighted graph Laplacian with conductances $w$ and $\mathcal Z=U_\varnothing$. Define
 \[
@@ -600,7 +620,6 @@ $zB^2-2tAB+xy A^2\ge0$ for all real $A,B$, by continuity on the diagonal.
 For $z>0$, take $(A,B)=(z,t)$ to obtain~\eqref{eq:three}.
 If $z=0$, then $t=0$.
 
-\newpage
 \subsection{How equality propagates}
 \begin{lemma}\label{lem:zero}
 At any real $s$ with $\Delta_{bc}(g)=0$ and $g_b\ne0$, every neighbor
@@ -679,7 +698,6 @@ the characterization. If the three marks are not in one component,
 the vanishing assertion is immediate.
 \end{proof}
 
-\newpage
 \topic{A boundary of the result}
 For the triangle with all three activities equal to one in the
 random-cluster law, put $D=q^2+3q+4$. The three-point probability is
@@ -693,9 +711,16 @@ Thus the sharp bound for unrooted forests fails at positive $q$.
 The representation of Theorem~\ref{thm:ordered} still holds in this
 range, with randomness in both the groups and their connecting forest.
 
+\input{connectivity}
+\input{gains}
+
 \section{Verification and scope}\label{sec:checks}
 The repository \repo{} contains the source, the checks
-below and their inputs. The general proofs are independent of the tests.
+and their inputs. Theorems~\ref{thm:ordered} and~\ref{thm:three}
+have analytic proofs. The finite calculations in
+Sections~\ref{sec:pairtest}, \ref{sec:finite} and~\ref{sec:exchange}
+are part of the proofs of Theorems~\ref{thm:chain}--\ref{thm:parallel}.
+The counts, exact checks and build instructions are in the repository.
 
 For each of the 64 labelled simple graphs on four vertices we fixed
 rational parameters and compared all 24 orders with direct enumeration
@@ -712,9 +737,14 @@ and each connected simple graph on seven vertices with at most nine
 edges. For each graph we used unit weights and a deterministic second
 assignment. Of 20,212 triples across 718 weighted inputs, 7,002 attained
 equality. In every case the separator test agreed with equality.
-A Lean file checks eleven algebraic statements, including the quadratic
-calculation and the zero-propagation step. The combinatorial and
-stability arguments are given in the text.
+
+Three Lean files check 35 algebraic statements, including steps in
+the quadratic and zero-propagation arguments, the interval calculation,
+the determinant identity for parallel composition and the interaction
+bounds. The graph reductions, stability arguments and enumeration
+programs have not been formalized in Lean. In particular,
+\eqref{eq:question} on arbitrary graphs and~\eqref{eq:lower} for general
+weighted forests remain open.
 
 \topic{Contributions and use of AI}
 Junbo Niu directed the investigation and chose the research problem. OpenAI Codex and its research agents developed mathematical

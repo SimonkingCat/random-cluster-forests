@@ -1,0 +1,427 @@
+\section{Weighted forests meeting in four vertices}\label{sec:gains}
+Throughout this section the measure is the unrooted forest law. We
+retain the definitions of $C,U,j_\pm,j$ from Section~\ref{sec:chain}.
+
+\begin{mainthm}[Four common terminals]\label{thm:parallel}
+Let finitely many edge-disjoint graphs share four distinct vertices
+$a,b,c,d$ and have disjoint interiors. Each may have up to six further
+vertices. Their union satisfies
+\[
+                  C\ge Uj+4j_+j_- .
+\]
+Equivalently, it suffices that every component after removing the four
+marks have at most six vertices. Arbitrary two-terminal substitutions
+with private internal vertices are also allowed.
+\end{mainthm}
+
+The proof has two parts. A finite calculation controls arbitrary
+two-dimensional edge labels on the graph obtained by identifying each
+pair. A bound on the interaction of the two coordinates then permits
+an arbitrary number of pieces. Only the first part uses the size bound.
+
+\subsection{Cycle gains and a determinant}
+We use the cycle-gain formulation of Liu~\cite{Liu}. Assign each
+oriented edge of a multigraph $K$ a vector $g_e\in\mathbb R^2$,
+negated on reversal. Write $g(\gamma)$ for the sum around an oriented
+cycle and $\nu(S)=|S|-|V(K)|+|\cC(S)|$. Define
+\[
+ \begin{aligned}
+ Z&=\sum_{\nu(S)=0}w^S,&
+ M&=\sum_{\nu(S)=1}w^S g(\gamma)g(\gamma)^\top,\\
+ A&=\sum_{\nu(S)=2}w^S\det(g(\gamma),g(\eta))^2,&
+ \Gamma&=ZA-\det M .
+ \end{aligned}
+\]
+Use an integral basis of the cycle lattice in each summand, for instance
+fundamental cycles. A unimodular change of basis preserves the square.
+Vector gains are used even on loops formed by identification.
+
+Identify $a,b$ to $r$ and $c,d$ to $s$. The first coordinate records
+departures from $a$ and the second arrivals at $c$ in the original graph,
+with the opposite signs on reversal. Write $Z_G$ for the original
+forest mass and $p_{ij}=\Prob_w(X=i,Y=j)$ locally. Then
+\[
+  \frac{Z}{Z_G}=p_{00}-j,\qquad
+  \frac{M}{Z_G}=\begin{pmatrix}p_{10}+j&\omega\\
+                               \omega&p_{01}+j\end{pmatrix},
+ \qquad \frac{A}{Z_G}=p_{11}.
+\]
+Indeed an original cycle has zero gain. An original forest gains
+two cycles on joint success, with independent unit coordinates, and
+one on a single success or a cross-pairing. In the latter case the two
+coordinates have equal or opposite signs. Hence
+\begin{equation}\label{eq:gamma}
+                \Gamma/Z_G^2=C-Uj-4j_+j_- .
+\end{equation}
+
+\begin{prop}\label{prop:eight}
+On every multigraph on at most eight vertices and for arbitrary real
+vector gains, each homogeneous part in the activities of $\Gamma$
+is nonnegative at nonnegative activities.
+\end{prop}
+
+\subsection{Simple graphs and homogeneous degrees}\label{sec:flat}
+We first prove Proposition~\ref{prop:eight} for simple graphs. A flat
+$L$ consists of all edges internal to the parts of a partition into
+connected sets. Let $\tau_L$ be the sum of weights of bases of $L$
+and define $P_L$ by
+\[
+ z^\top P_L z=\min_f\sum_{e=(i,j)\in L}w_e(z^\top g_e-f_i+f_j)^2 .
+\]
+Grouping by closure, the contributions to $Z,M,A$ are respectively
+$\tau_L,\tau_LP_L,\tau_L\det P_L$. To see this, use a reduced incidence
+matrix of $L$, omitting one row per component, and append zero, one or
+two gain rows. In its weighted Gram determinant the Schur complement
+is the least-squares residual above. In the Cauchy--Binet expansion
+each contributing set contains a spanning tree in each component.
+Elimination on those trees leaves exactly the fundamental cycle gains.
+Polarization therefore gives Liu's identity~\cite[flat decomposition,
+equations (21)--(24)]{Liu}
+\begin{equation}\label{eq:flat}
+       \Gamma=\tfrac12\sum_{L,L'}\tau_L\tau_{L'}\det(P_L-P_{L'}).
+\end{equation}
+With positive weights and rank $\rho$, degree $2\rho+2$ vanishes.
+Degree $2\rho+1$ pairs the full flat with a subflat, so its sign follows
+from $P_L\preceq P_{E(K)}$. Boundary weights follow by continuity.
+
+For a disjoint union or a union at one vertex,
+\[
+              \Gamma_{12}=Z_2^2\Gamma_1+Z_1^2\Gamma_2 .
+\]
+Indeed $M_{12}=Z_2M_1+Z_1M_2$, and the mixed determinant cancels the
+contribution of one cycle in each piece. A bridge between two pieces
+multiplies the expression by $(1+w_e)^2$. A loop leaves $\Gamma$
+unchanged by the one-vertex formula.
+
+In a monomial each edge occurs zero, once or twice. In its support
+remove the bridges occurring once and group by the remaining vertex
+parts, removed bridges and total degrees within the parts. In each
+group the preceding identities apply coefficient by coefficient,
+since unused edges may first be deleted. Each removed bridge contributes
+a factor $2w_e$. The choices within the remaining parts are independent,
+with connected support and no bridge occurring once. Exactly one part
+uses $\Gamma$, the others use $Z^2$ with nonnegative coefficients.
+Thus we need the sum in each degree only for connected supports without
+a singly used bridge. On $n$ vertices disconnected supports have degree
+at most $2n-3$ after cancellation of the top degree. A singly used
+bridge gives degree at most $1+(2n_1-1)+(2n_2-2)=2n-2$ for its two
+sides. Consequently the entire degrees $2n,2n-1$ in this restricted sum
+are already covered by~\eqref{eq:flat}.
+
+\subsection{Compensation in the remaining degrees}\label{sec:exchange}
+Consider degree $d\le2n-2$. Assign singly used edges to one of two
+colours and doubled edges to both. By Cauchy--Binet for $\det M$, count
+assignments up to colour reversal with total nullity two. Two cycles in
+one colour give a positive squared determinant, one in each gives a
+negative squared determinant. Identical assignments under reversal have
+zero contribution. A cycle among the doubled edges forces the same cycle
+in both colours and gives zero. Otherwise add a potential difference to
+make gains zero on the doubled forest, and contract its $s_0$ edges.
+Cycle flows lift uniquely across this forest by conservation. If a singly used edge becomes a loop,
+the coefficient is zero by the loop identity applied to the
+contracted graph, regardless of its gain.
+
+We are left with a connected bridgeless multigraph $S$ on
+$n'=n-s_0$ vertices. Its edge count $m=d-2s_0$ obeys
+$n'+1\le m\le2n'-2$, since cycle rank below two gives zero.
+For some positive integers $b_u$ summing to at most eight its
+multiplicities obey $S_{uv}\le b_u b_v$, by simplicity before contraction.
+The enumerator starts with simple skeletons and increases multiplicities
+subject to these tests. In a spanning tree gauge let $u,v$ be the rows
+of chord gains and $\xi=u\wedge v$. For each assignment take the two
+cycle vectors $\gamma,\eta$ in chord coordinates. The coefficient is
+$\xi^\top Q_S\xi$ with
+\[
+ Q_S=\sum_{\rm assignments}\!\!\pm
+              (\gamma\wedge\eta)(\gamma\wedge\eta)^\top .
+\]
+The test uses the entire exterior square. Of 9,635 rows, 189 require
+compensation. Their counts by $(n',m-n'+1)$ are
+\[
+ (8,7):101,\qquad (8,6):5,\qquad (7,6):74,\qquad (6,5):9 .
+\]
+
+For each such row select pairs of labelled single edges $i,j$.
+Delete $i$ and double $j$ to obtain a coefficient matrix $D$ in
+the same coordinates. Interchange the roles for $E$. Both deletions
+leave connected bridgeless graphs. Hence in the original graph the
+support stays within the same group, as alternative paths lift through
+the doubled forest. For bounds $c_i,c_j$ on reuse specified below,
+the certificate supplies one symmetric rational matrix $Y$ per row.
+The integer checks are
+\begin{align}
+ &D,E\succeq0,\qquad c_i c_j\operatorname{tr}(DYEY^\top)\le1,
+      \label{eq:norm}\\
+ &Q_S+\sum_{\{i,j\}\ {\rm selected}}(DYE+EY^\top D)\succeq0 .
+      \label{eq:residual}
+\end{align}
+Indeed the operator norm of $D^{1/2}YE^{1/2}$ is bounded by its
+Frobenius norm. Evaluating on a vector and using the arithmetic--geometric
+mean inequality gives
+\[
+              \frac{tD}{c_i}+\frac{E}{t c_j}\succeq DYE+EY^\top D,
+                   \qquad t=w_j/w_i>0.
+\]
+The two factors $t,1/t$ are exactly the monomial weight ratios.
+Summing proves the desired comparison provided no coefficient is
+allocated more than once in total.
+
+\topic{Reuse of a coefficient}
+Fix one actual positive term. There are $s_0+1\le9-n'$ ways to restore
+a doubled edge $j$ to single use, leaving $F=S-i$ after contracting
+the other doubles. For this fixed choice use the following upper bound
+$B(F)$ on ways to add the missing labelled edge. Record the order,
+sorted degrees, and sorted triples of endpoint degrees (in increasing
+order) and multiplicity for every adjacent vertex pair of each
+exceptional row. There are 111 such profiles. Let
+\[
+ B(F)=\max_b\ \sum_{\substack{u<v\\ F+uv\ {\rm has\ an\
+ exceptional\ profile}}}(b_u b_v-F_{uv}),
+\quad \sum_u b_u=8,\quad b_u\ge1,\quad b_u b_v\ge F_{uv},
+\]
+where $b$ is integral. Padding the original vertex counts can only
+increase the bound. The missing edge cannot lie inside a contracted
+vertex, by the loop cancellation. Given $j$ and this edge the labelled
+source and direction are fixed. Use one isomorphism per actual source.
+Thus $c_i=(9-n')B(F)$ allocates at most $1/(9-n')$ for this $j$,
+even though $B(F)$ can vary with $j$. The other direction is identical.
+A positive term cannot itself require compensation in its own cycle
+coordinates. Deletion restricts the cycle space to a subspace,
+every alternating form on that subspace extends, and contraction of a
+common forest is an isomorphism on cycle lattices.
+
+The checks use 5,892 exchanges. The maximum left side of the trace
+bound in~\eqref{eq:norm} is at most $438007/10^6$. Two constructions
+of the matrices agree entry by entry. This finishes the simple graph
+case, in each homogeneous degree.
+
+\subsection{An identity for parallel composition}\label{sec:parallel}
+Let $K_1,K_2$ meet just at $r,s$. Subscripts $C,D$ restrict sums to
+configurations connecting or separating $r,s$. In this subsection divide
+each of $Z,M,A$ and their restricted sums by the separating forest mass
+$Z_D$. These denominators multiply under parallel composition. Thus
+$Z=1+R$ with $R=Z_C/Z_D$ in original units. Let $m,V$ denote the mean
+and covariance matrix of the $r$-to-$s$ path gain conditional on connection
+in the forest law. Put
+\[
+ \Phi=RV,\quad H=M_C-RM_D-R\Phi,\quad U_*=\Phi-H,\quad
+ d(K)=A-\frac{\det M}{1+R}.
+\]
+When $R=0$ set $m,\Phi,H$ to zero. Write
+$[P,Q]=\det(P+Q)-\det P-\det Q$ for the mixed determinant. It is
+symmetric bilinear and nonnegative on pairs of positive semidefinite
+matrices. Write $\ell_i$ for a single edge of weight $R_i$ and gain $m_i$.
+
+For $K'=K_1\parallel K_2$ let $R=R_1+R_2$ and
+$J_0=(m_1-m_2)(m_1-m_2)^\top$. A connecting forest uses exactly
+one connecting piece. The variance of the mixture and the cycle sums give
+\begin{align}
+ \Phi'&=\Phi_1+\Phi_2+(R_1R_2/R)J_0,\qquad H'=H_1+H_2,
+       \label{eq:phi}\\
+ d(K')&=d(K_1\parallel\ell_2)+d(K_2\parallel\ell_1)
+            +[\Phi_1,\Phi_2]-\frac{[U_{*1},U_{*2}]}{1+R}.
+       \label{eq:parallel}
+\end{align}
+The fraction in~\eqref{eq:phi} is zero if $R=0$. To verify the second
+identity for $H$, note $M'_D=M_{D1}+M_{D2}$ and
+\[
+ M'_C=M_{C1}+M_{C2}+R_2M_{D1}+R_1M_{D2}
+                  +R_2\Phi_1+R_1\Phi_2+R_1R_2J_0 .
+\]
+The last three terms come from the cycle formed by two connecting forests.
+
+For~\eqref{eq:parallel}, nullities add with one extra cycle if both
+pieces connect. In $A'-A(K_1\parallel\ell_2)-A(K_2\parallel\ell_1)$
+the contributions with two cycles from one piece cancel. The remainder is
+\[
+ \begin{aligned}
+ &[M_{D1},M_{D2}]+[M_{C1},M_{D2}]+[M_{D1},M_{C2}]\\
+ &\hspace{24mm}+[M_{C1},\Phi_2]+[\Phi_1,M_{C2}].
+ \end{aligned}
+\]
+The first three terms have one cycle in each piece. In the last two,
+choose a path in the connecting unicyclic piece and subtract the path
+in the connecting forest. Changing the first path adds a multiple of
+the existing cycle. Replacing the second by its mean loses precisely
+the displayed variance contribution. Put $M_0=R_1R_2J_0$ and
+$W_i=(1+R)M_{Di}+H_i+R\Phi_i$. Then $M'=M_0+W_1+W_2$ and the two
+single-edge substitutions give $M_0+W_i$. Since $\det M_0=0$, subtracting
+$[W_1,W_2]/(1+R)$ from the five terms gives~\eqref{eq:parallel}.
+
+\subsection{Identification and the multigraph case}
+Here we return to unnormalized sums. First observe a useful link between
+one and two gain coordinates. Give $K$ scalar gains, write $M$ for its
+scalar cycle-square sum and $T_i$ for the sum over connecting forests
+weighted also by the $i$th power of the path gain. Identify $r,s$ and
+give the quotient a second gain recording departures from $r$ before
+identification. Then
+\[
+ Z'=Z-Z_C,\qquad
+ M'=\begin{pmatrix}M-M_C+T_2&T_1\\ T_1& Z_C\end{pmatrix},
+ \qquad A'=M_C.
+\]
+Indeed a connecting forest acquires a cycle of second gain one, a
+separating unicyclic configuration retains its cycle of second gain zero,
+and a connecting unicyclic configuration contributes its old squared
+gain to $A'$. Thus
+\begin{equation}\label{eq:onegain}
+            \Gamma'=Z M_C-Z_C M-(Z_C T_2-T_1^2).
+\end{equation}
+The expression in parentheses is a sum over unordered pairs of connecting
+forests of their weight products times squared differences of path gains.
+
+Now induct on the vertex count in Proposition~\ref{prop:eight}. Loops
+can be removed and the one-vertex case follows. For a graph $K_0$ with
+two chosen vertices, the preceding identification has one fewer vertex.
+Apply the induction hypothesis to every scalar projection in
+\eqref{eq:onegain}. Thus every homogeneous part of
+$Z_0 M_{C0}-Z_{C0}M_0$ is positive semidefinite for vector gains.
+
+Let $B$ be a bundle of parallel edges of total weight $b>0$ between
+those vertices, and $\ell_B$ its single mean edge. Its separating mass
+is one, $M_{DB}=0$, $M_{CB}=b\Phi_B$ and $A_B=b\det\Phi_B$.
+These formulas follow by taking pairs and triples of edges, or by
+Cauchy--Binet on the columns $(1,g_e^\top)^\top$ with weights $w_e$.
+In particular $H_B=0$. Let
+$T(B)=\sum_{F:C}w^F(g(P_F)-m_B)(g(P_F)-m_B)^\top$ on $K_0$, where
+$P_F$ is the connecting path. Equation~\eqref{eq:parallel} yields
+\begin{equation}\label{eq:bundle}
+ \begin{aligned}
+ \Gamma(K_0\parallel B)-\Gamma(K_0\parallel\ell_B)
+   &=Z_{D0}(Z_{C0}+b Z_{D0})\det\Phi_B\\
+   &\quad+[Z_0M_{C0}-Z_{C0}M_0+bZ_{D0}T(B),\Phi_B].
+ \end{aligned}
+\end{equation}
+For example, in separating-mass units, multiplying the interaction by
+$1+R_0+b$ gives $[M_{C0}-R_0M_{D0}+b\Phi_0,\Phi_B]$.
+The pure bundle with $\ell_0$ adds $(R_0+b)\det\Phi_B+
+R_0 b[(m_0-m_B)(m_0-m_B)^\top,\Phi_B]$, proving the formula.
+
+Under simultaneous scaling of the activities $m_B$ is fixed and
+$\Phi_B$ scales linearly. The right side of~\eqref{eq:bundle} is
+nonnegative in every degree by the preceding induction and the sum of
+squares in $T(B)$. Combining each parallel family reduces to the simple
+graph case. This proves Proposition~\ref{prop:eight}. Applying
+\eqref{eq:onegain} once more gives a further consequence.
+\begin{corollary}\label{cor:ninegain}
+For any scalar gains on a multigraph on at most nine vertices, and
+any two distinct vertices,
+$ZM_C-Z_C M\ge Z_C T_2-T_1^2$ in each total degree at nonnegative weights.
+\end{corollary}
+
+\subsection{A joint bound on two paths}\label{sec:pathpair}
+Return to four distinct terminals in the original forest graph. Let
+$h$ be the mass where all four are separate. Denote by $x_{ij}$ the
+mass where just $i,j$ are joined divided by $h$, and by $m_{ij|kl}$
+the mass for exactly the indicated two pairs divided by $h$. Then
+\begin{equation}\label{eq:twopath}
+                   0\le m_{ij|kl}\le x_{ij}x_{kl}.
+\end{equation}
+This path comparison is related to~\cite[Theorem 3.1]{Kort}. We give
+the argument to specify the normalization. Identify all terminals to
+a root and let $h_S$ be the forest mass after also identifying $S$
+to the root, so $h_\varnothing=h$. For disjoint $S,T$,
+$h h_{S\cup T}\le h_S h_T$. Indeed the forest mass as a function of the
+root activities $p_i$ is the forest mass off the root times the stable
+polynomial $g$ in Section~\ref{sec:three}. Differentiating in $p_i$ forces
+a root edge and contracts it. The Rayleigh inequality for two distinct
+coordinates gives the singleton case, also after any earlier identifications
+\cite[matrix source, Lemma 4]{Liu}. Thus $h_{S\cup\{i\}}/h_S$ decreases
+as $S$ grows. Multiply along an ordering of $T$.
+
+For a simple $i$-to-$j$ path $P$ avoiding other marks let $P^\circ$
+denote its interior. The unique path in a forest gives
+$h x_{ij}=\sum_P w^P h_{P^\circ}$. For the two-pair mass sum instead over
+vertex-disjoint paths $P,Q$ with factor $h_{P^\circ\cup Q^\circ}$.
+Indeed after forcing the paths, contract them and identify the remaining
+terminal blocks. A forest in the quotient exactly forbids further
+terminal connections or a cycle. The preceding product inequality and
+dropping the disjointness restriction give~\eqref{eq:twopath}.
+
+\subsection{Controlling the interaction without a size bound}
+Use the two-coordinate quotient at $r,s$ from~\eqref{eq:gamma} in
+separating-mass units. Its separating mass before normalization is $h$.
+For a cross pair $e=(i,j)$ from $I=\{a,b\}$ to $J=\{c,d\}$ put
+$w_e^*=(\ind_{i=a},\ind_{j=c})^\top$. The path gain in a connecting
+forest is $w_e^*$ with mass $x_e$. Hence $R=\sum_e x_e$ and, with
+$\Delta_{ef}=w_e^*-w_f^*$,
+\[
+ R\Phi=\sum_{\{e,f\}}x_ex_f\Delta_{ef}\Delta_{ef}^\top .
+\]
+Put $X_0=\Phi_{12}$, $Y_0=H_{12}$ and
+$b_0=\sqrt{\Phi_{11}\Phi_{22}}$. The off-diagonal entry of $M_D$
+vanishes. Only two disjoint cross pairs contribute to that of $M_C$,
+since a triple gives a cycle in just one coordinate and original cycles
+have zero gain. Consequently
+\[
+ Y_0=-\sum_{\{e,f\}}(x_ex_f-m_{e|f})\Delta_{ef,1}\Delta_{ef,2},
+ \qquad |2Y_0+RX_0|\le R b_0 .
+\]
+For intersecting pairs the product of differences is zero. The bound
+follows from $|2m_{e|f}-x_ex_f|\le x_ex_f$ and Cauchy--Schwarz.
+
+We also need
+\begin{equation}\label{eq:diagonals}
+                     H\succeq0,\qquad H_{ii}\le\Phi_{ii}.
+\end{equation}
+Here we use Theorems 5 and 6 in the report on four-arm additions
+in~\cite{Liu}. Each coordinate separately is supported at its own
+endpoint. The anchored bound $M_{C,ii}/R-M_{ii}/(1+R)\le V_{ii}$
+gives the upper bound for $R>0$. Loops can be removed since their
+contributions cancel in $H$. For the lower bound, let $v_\pi$ wedge
+the differences of unit vectors along a tree on each block of a terminal
+partition $\pi$, using all these tree edges together. Define
+\[
+ B_p=\sum_{4-|\pi|=p}(Z_\pi/h)v_\pi v_\pi^\top,\qquad L=B_1 .
+\]
+Liu's exterior-power inequality gives $B_2\succeq\bigwedge^2 L$.
+For $z\in\mathbb R^2$ let $f=\ind_I$ and $b=(z_1,0,-z_2,0)^\top$
+in terminal order. Evaluated at $f\wedge b$, the first form gives
+$z^\top M_C z$. Indeed a partition without a cross connection gives
+zero. Otherwise choose a cross connection as the first tree edge and
+subtract its multiple from the second to read the unique cycle gain.
+Also $f^\top Lf=R$, $f^\top Lb=R z^\top m$ and
+$b^\top Lb=z^\top(M_D+\Phi+Rmm^\top)z$. The two-by-two determinant
+therefore gives $Rz^\top(M_D+\Phi)z$, proving~\eqref{eq:diagonals}.
+The case $R=0$ is immediate.
+
+For two pieces use indices $1,2$ in place of $0$ on $X_0,Y_0,b_0$.
+The diagonal terms in $[\Phi_1,\Phi_2]-[U_{*1},U_{*2}]$ sum to at
+least $H_{1,11}H_{2,22}+H_{1,22}H_{2,11}\ge2|Y_1Y_2|$ by
+\eqref{eq:diagonals}. Thus
+\[
+ \begin{aligned}
+ {}[U_{*1},U_{*2}]-[\Phi_1,\Phi_2]
+ &\le2X_1Y_2+2X_2Y_1\\
+ &\le(R_1+R_2)(b_1b_2-X_1X_2)
+ \le\tfrac12(R_1+R_2)[\Phi_1,\Phi_2].
+ \end{aligned}
+\]
+Here we used $|X_i|\le b_i$, the signed off-diagonal bound, and the
+arithmetic--geometric mean inequality on the two diagonal products.
+The interaction in~\eqref{eq:parallel} is therefore at least
+$R[\Phi_1,\Phi_2]/(2+2R)\ge0$.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:parallel}]
+Maintain $d(K\parallel e)\ge0$ for every extra edge with arbitrary
+gain and nonnegative weight. Each single piece after identification has
+at most eight vertices, so Proposition~\ref{prop:eight} gives this
+property. A union still has the terminal gain structure before adding
+$e$. Add $e$ of weight $t$ to the first piece.
+By~\eqref{eq:phi}, $H_1$ stays fixed and $\Phi_1,U_{*1}$ both increase
+by the same positive semidefinite matrix $P$. The numerator of the
+interaction in~\eqref{eq:parallel}, with denominator $1+R+t$, increases
+over the old numerator by
+\[
+                t[\Phi_1,\Phi_2]+[P,(R+t)\Phi_2+H_2]\ge0 .
+\]
+The second piece with the new mean edge of the first satisfies the
+induction hypothesis. The first piece now has two edges, $e$ and
+$\ell_2$. Treat them as a bundle $B$ of weight $b$. Its interaction
+with the first piece is
+$[( (R_1+b)\Phi_1+H_1)/(1+R_1+b),\Phi_B]\ge0$.
+The bundle with another mean edge has two vertices, and the first
+piece with the bundle's mean edge again satisfies the hypothesis.
+This proves the property under union. Taking $t=0$ and using
+\eqref{eq:gamma} finishes the proof.
+\end{proof}
