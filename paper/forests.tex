@@ -1,0 +1,726 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[width=157mm,height=243mm,top=26mm,headheight=14pt,footskip=24pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{ink}{HTML}{17364D}
+\definecolor{teal}{HTML}{006D63}
+\usepackage[colorlinks,linkcolor=ink,citecolor=teal,urlcolor=teal,
+ pdfauthor={Junbo Niu},
+ pdftitle={An ordered forest representation for random-cluster partitions and a sharp three-point inequality},
+ pdfsubject={Probability and combinatorics. Research preprint.}]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink} Random-cluster partitions and weighted forests}
+\fancyhead[R]{\small Junbo Niu\qquad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\raggedbottom
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{1.3em}
+\clubpenalty=6000 \widowpenalty=6000 \displaywidowpenalty=6000
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{prop}{Proposition}
+\newtheorem{lemma}[prop]{Lemma}
+\newtheorem{corollary}[prop]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{example}{Example}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rc}{\phi}
+\newcommand{\doilink}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\arxivlink}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\topic}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\repo}{\href{https://github.com/SimonkingCat/random-cluster-forests}{\texttt{SimonkingCat/random-cluster-forests}}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}An ordered forest representation for\\[3pt]
+random-cluster partitions and a sharp\\[3pt]
+three-point inequality\par}
+\vspace{8pt}
+{\large\bfseries Junbo Niu\par}
+\vspace{3pt}
+{\small 20 December 2026 \quad$\cdot$\quad Research preprint \quad$\cdot$\quad Not peer reviewed}
+\end{center}
+\begin{abstract}
+For the free random-cluster measure with $0<q<1$, we give a sequential
+construction of the entire partition into open clusters. Each step chooses a
+connected group of vertices and at most one earlier group as its parent.
+Independently retaining the parent edges with probability $1-q$ recovers
+the partition law. For two connectivity events the contribution of the
+retention variables to the covariance is nonnegative and admits an exact
+formula in terms of the first group. The covariance over group and parent choices remains to be controlled.
+Under the scaling $v_e=q w_e$, the construction converges
+to a path exploration of a weighted unrooted forest. For that forest law we
+prove $P(a\sim b\sim c)^2\le P(a\sim b)P(b\sim c)P(c\sim a)$ and characterize
+equality by a common separating vertex.
+\end{abstract}
+
+\section{Connectivity and the two forest laws}\label{sec:intro}
+Let $G=(V,E)$ be a finite undirected multigraph with edge activities
+$0<v_e<\infty$. We discard loops. For $A\subseteq E$, let $\cC(A)$ be the
+components of $(V,A)$, including isolated vertices, and write $v^A=\prod_{e\in A}v_e$.
+The free random-cluster law is
+\[
+  \rc(A)=\frac{q^{|\cC(A)|}v^A}{\sum_{B\subseteq E}q^{|\cC(B)|}v^B},
+  \qquad 0<q<1.
+\]
+Write $a\sim b$ when $a,b$ belong to the same component. For four distinct
+vertices, {\c C}i{\c c}eksiz and Ravichandran~\cite[Conjecture 6.3]{CR} ask whether
+\begin{equation}\label{eq:question}
+  \cov_{\rc}(X,Y)\ge0,\qquad X=\ind_{\{a\sim b\}},\quad Y=\ind_{\{c\sim d\}}.
+\end{equation}
+The question concerns the vertex partition. Edge indicators have different
+correlation properties. For example, the proposed universal negative
+correlation of distinct edges fails even for homogeneous activities~\cite{Guo}.
+
+\begin{mainthm}[Ordered construction]\label{thm:ordered}
+For any vertex order, the transition in~\eqref{eq:transition} partitions $V$
+into connected groups and builds a forest on these groups using edges of $G$.
+Conditional on the groups and forest, retain each forest edge independently
+with probability $1-q$. Expanding each group back to its vertices gives
+precisely the law of $\cC(A)$ under $\rc$. Each next vertex can also be
+chosen from the uncovered vertices using the preceding choices, before any
+retention variables are observed.
+\end{mainthm}
+
+The content of the construction is the explicit positive transition and
+the conditional law of the unprocessed vertices. An unrestricted mixture of
+partitions could always use the sampled clusters themselves as groups and
+an empty forest. Here the groups are generated without sampling the final
+partition, and the parent edges can change it. We make no assertion about
+recovering the original open edge set or about polynomial running time.
+
+Given the forest, the two events in~\eqref{eq:question} ask for two
+paths to survive. We compute their conditional covariance in
+Section~\ref{sec:cov} and identify the term left after averaging over
+the forest. Equation~\eqref{eq:question} in full generality remains
+unresolved by this argument.
+
+There is a second forest law. Set $v_e=q w_e$ for fixed $w_e>0$ and
+let $q\downarrow0$. After removing $q^{|V|}$, the power of $q$ attached to
+$A$ is its cycle rank $|A|-|V|+|\cC(A)|$. The limiting measure $\Prob_w$
+assigns each spanning forest $F$ weight $w^F$, with no choice of roots or
+component-size factor. Here a spanning forest may have any number of trees.
+Section~\ref{sec:limit} identifies the limiting transitions of Theorem~\ref{thm:ordered}.
+
+\begin{mainthm}[Three vertices in a weighted forest]\label{thm:three}
+Let $a,b,c$ be distinct and put $p_{ij}=\Prob_w(i\sim j)$ and
+$T=\Prob_w(a\sim b\sim c)$. Then
+\begin{equation}\label{eq:three}
+                   T^2\le p_{ab}p_{bc}p_{ca}.
+\end{equation}
+If the three vertices lie in one component of $G$, equality holds precisely
+when there is a vertex $m$, possibly one of the three, such that every
+component of $G-m$ contains at most one of the remaining marked vertices.
+If the marks span several components, both sides vanish. The constant one is sharp.
+\end{mainthm}
+
+\topic{Relation to previous work}
+The site polynomial used below appears in the positive-pressure argument of
+OpenAI~\cite[Section 3.1]{OpenAI}. We use two parts of Liu's
+report~\cite{Liu}. In the part on separate components and marked expansions,
+equations (3)--(5) provide the nonnegative coefficients for a single marked
+set. We give their short derivation and use them to replace a whole open
+component by a group and a new conditional partition law. In the part on
+the all-graphs star theorem, equations (25)--(26) already give the stable
+polynomial and the quadratic behind~\eqref{eq:three}. We take its
+discriminant directly. To determine equality we vary the coefficients of
+the differential operators while keeping the Laplacian fixed. This yields
+a propagation rule for zeros along the edges of $G$. See also Purbhoo's
+matrix version of the stability argument~\cite[Lemma 5.1]{Purbhoo}.
+
+\section{From a marked set to one whole component}\label{sec:marked}
+Let $\rho_G$ be independent bond percolation with edge probabilities
+$v_e/(1+v_e)$. Put $k=1-q$. For $S\subseteq V$, write
+\begin{equation}\label{eq:ZS}
+ Z_S^G=\E_{\rho_G}q^{c_0(A,S)},\qquad
+ c_0(A,S)=\#\{C\in\cC(A):C\cap S=\varnothing\}.
+\end{equation}
+We suppress $G$ when the graph is clear. In particular $Z_\varnothing$
+normalizes the tilt from $\rho_G$ to $\rc$. Write $G[D]$ for an induced
+graph and $G-D=G[V\setminus D]$. For disjoint $S,T$ let $E(S,T)$ be the
+edges between them and set
+\[
+ \beta(S,T)=\prod_{e\in E(S,T)}(1+v_e)^{-1},\qquad
+ \gamma_G(T)=\prod_{i\in T}\prod_{e\ni i}(1+v_e)^{-1}.
+\]
+The latter product counts internal edges twice.
+
+\subsection{The one-mark expansion}
+For nonempty $U\subseteq T$, let $A_U(B)$ mean that $U$ lies in one
+component of $(T,B)$, and let $c_T(B)$ count all its components.
+For $J\subseteq E(G[T])$ define
+\begin{align}
+ D_U(J)&=\sum_{B\subseteq J}(-k)^{c_T(B)}\ind_{A_U(B)}
+                           \prod_{e\in B}(1+v_e),\notag\\
+ a_U^G(T)&=-\frac qk\,\gamma_G(T)
+  \sum_{\substack{J\subseteq E(G[T])\\(T,J)\ {\rm connected}}}v^J D_U(J).
+ \label{eq:a}
+\end{align}
+The empty edge set connects a singleton. Put $a_U^G(T)=0$ if $U\nsubseteq T$.
+For $U\subseteq T\subseteq D$, the only dependence on edges leaving $D$ is
+\begin{equation}\label{eq:local}
+       a_U^G(T)=a_U^{G[D]}(T)\,\beta(T,V\setminus D).
+\end{equation}
+
+For a vector $x$ indexed by $V$, write $x_C=\prod_{j\in C}x_j$ and
+$x[T]$ for $x$ with coordinates in $T$ set to zero. Define
+\[
+ F_G(x)=\E_{\rho_G}\prod_{C\in\cC(A)}(1-kx_C),\qquad
+ N_U^G(x)=\E_{\rho_G}\left[\ind_{A_U(A)}q x_{C_U}
+          \prod_{C\ne C_U}(1-kx_C)\right].
+\]
+Here $C_U$ is the component containing $U$ when it exists, and the entire
+integrand is zero otherwise. In this expression $A_U$ is evaluated on $V$.
+
+\begin{lemma}[Liu's one-mark expansion~\cite{Liu}]\label{lem:marked}
+The coefficients in~\eqref{eq:a} are nonnegative, and
+\begin{equation}\label{eq:marked}
+              N_U^G(x)=\sum_{T\supseteq U}a_U^G(T)x_T F_G(x[T]).
+\end{equation}
+\end{lemma}
+\begin{proof}
+In a connected $J$, deletion and contraction of a nonloop nonbridge
+express $D_U(J)$ as the sum of the deletion term and $1+v_e$ times the
+contraction term, carrying the marks to their images. Both graphs stay
+connected. A loop gives the positive factor $2+v_e$. On a tree the edges
+of the minimal subtree $P$ spanning $U$ are forced, so
+\[
+     D_U(J)=-k\prod_{e\in P}(1+v_e)\prod_{e\in J\setminus P}(1+v_e-k)<0.
+\]
+This proves the sign, including when $P$ is empty.
+
+For the identity, fix a monomial $x_W$ in $N_U^G$. The selected components
+have union $W\supseteq U$, so all edges leaving $W$ must be closed.
+After extracting $-(q/k)\gamma_G(W)$, its coefficient is
+\[
+  \sum_{B\subseteq E(G[W])}
+       v^B(-k)^{c_W(B)}\ind_{A_U(B)}
+       \prod_{e\in E(G[W])}(1+v_e).
+\]
+Expand the last product over a second edge set $B'$ and group terms
+by $J=B\cup B'$. For fixed $B\subseteq J$ their edge weight is
+$v^J\prod_{e\in B}(1+v_e)$. The component of $(W,J)$ containing $U$
+has some vertex set $T$ and gives the coefficient $a_U^G(T)$, including
+the prefactor for its vertices. The remaining components give the
+coefficient of $x_{W\setminus T}$ in $F_G(x[T])$ by the same expansion
+without a mark. Multiplication of the vertex factors is exact because
+$\gamma_G$ is multiplicative on disjoint sets. This proves~\eqref{eq:marked}.
+\end{proof}
+
+\subsection{Recovering an entire component}
+Let $\tau_G(D)=\rho_{G[D]}(D\text{ is connected})$ for nonempty $D$.
+For $\varnothing\ne T\subseteq D$ put
+\[
+ R_G(T,D)=\E_{\rho_{G[D\setminus T]}}
+        \prod_{C\in\cC(A)} k\bigl(1-\beta(C,T)\bigr).
+\]
+An empty product is one. The factor for $C$ pays for an open contact
+with $T$ and an independent success of probability $k$.
+
+\begin{lemma}[Component identity]\label{lem:block}
+For every nonempty $U\subseteq D$,
+\begin{equation}\label{eq:block}
+       q\tau_G(D)=\sum_{U\subseteq T\subseteq D}a_U^{G[D]}(T)R_G(T,D).
+\end{equation}
+\end{lemma}
+\begin{proof}
+It suffices to prove the formula for $D=V$ on every graph.
+At $x=\mathbf 1$, the left side of~\eqref{eq:marked}, sorted by the
+component $D$ containing $U$, is
+\begin{equation}\label{eq:full}
+  \sum_{D\supseteq U} \beta(D,V\setminus D)Z_\varnothing^{G-D}\,q\tau_G(D).
+\end{equation}
+On the right, $F_G(\mathbf 1[T])=Z_T^G$. Conditional on the edges in $G-T$,
+integrating the contacts with $T$ gives
+\[
+  Z_T^G=\E_{\rho_{G-T}}\prod_{C\in\cC(A)}
+                 \bigl[q+k(1-\beta(C,T))\bigr].
+\]
+Expand the product and let $D$ be the union of $T$ and the components
+taking the second summand. The edges from $D\setminus T$ to $V\setminus D$
+are closed. Their factor and~\eqref{eq:local} give exactly $\beta(D,V\setminus D)$.
+The result is~\eqref{eq:full} with $q\tau_G(D)$ replaced by the right
+side of~\eqref{eq:block}. By induction on $|V|$ the terms for every proper
+$D$ agree. The whole-set terms must therefore agree as well. For a
+singleton both sides equal $q$.
+\end{proof}
+
+\topic{A conditional interpretation}
+Given that $U$ is connected under $\rc$, choose $T\supseteq U$ with
+probability $a_U^G(T)Z_T^G/N_U^G(\mathbf 1)$. This assumes the conditioning
+event has positive probability. On $G-T$ use the product law $\rho_{G-T}$
+and give each component $C$ two possible weights, $q$ to stay separate
+and $k(1-\beta(C,T))$ to join $T$. Normalize the joint law of the edges and
+assignments by $Z_T^G$. The resulting partition has the conditional
+random-cluster law. Indeed the preceding proof gives the correct mass for
+each possible block $D$ of $U$, and outside $D$ the remaining weight is
+the free random-cluster weight on $G-D$.
+
+\section{An ordered construction of the partition}\label{sec:order}
+Suppose the groups already selected, in order, are $S_1,\ldots,S_m$.
+Let $S$ be their union, initially empty. Choose an uncovered vertex $i$.
+The next group $T$ contains $i$ and lies in $V\setminus S$. Choose it
+jointly with a set $L\subseteq E(S,T)$. Let $B(L)$ be the endpoints of
+$L$ on the $T$ side, and put $\ell(\varnothing)=1$ and $\ell(L)=1/q$
+for $L\ne\varnothing$. The transition probability is
+\begin{equation}\label{eq:transition}
+ \boxed{\displaystyle
+ K_i(T,L\mid S)=
+     \frac{Z_{S\cup T}^G}{Z_S^G}\,
+     \ell(L)v^L a_{\{i\}\cup B(L)}^G(T).}
+\end{equation}
+If $L$ is empty, $T$ has no parent. Otherwise choose as parent the
+\emph{earliest} group met by $L$ and keep one edge of $L$ to that group
+as a parent edge. Any fixed tie rule suffices. Append $T$ to the list.
+Each parent points backwards, so the parent edges form a forest.
+The labels $L$ are auxiliary information and are discarded after use.
+
+\begin{proof}[Proof of Theorem~\ref{thm:ordered}]
+We give a law for completing any list of groups while they still carry
+distinct labels. Write $H=G-S$. Draw edges of $H$ and edges between
+$H$ and $S$ under the independent law, with a factor $q$ for each
+component of $H$ with no open contact to $S$. The normalizer is $Z_S^G$.
+An untouched component stays separate. A touched component independently
+joins the earliest group it meets with probability $k$, and otherwise
+stays separate. Integrating its contact edges gives the following
+unnormalized weights, conditional on the edges of $H$.
+\begin{align}
+ C\text{ stays separate}&\quad q,\notag\\
+ C\text{ joins }S_j&\quad
+ k\,\beta(C,S_1\cup\cdots\cup S_{j-1})\bigl(1-\beta(C,S_j)\bigr).
+ \label{eq:assign}
+\end{align}
+The first weight includes both a component with no contact and a failed
+retention. With no labels this completion law is the desired free partition.
+
+In this experiment let $D$ be the component of $i$ in $H$ before assignment,
+and fix its exact contact set $L$ to $S$. All vertices of
+$U=\{i\}\cup B(L)$ lie in $D$. The internal connectivity and the factor
+for a possible lack of contact contribute $\ell(L)q\tau_H(D)$.
+If $L\ne\varnothing$, leave the retention variable for $D$ unobserved.
+Expand $q\tau_H(D)$ by Lemma~\ref{lem:block}. For a fixed term $T$ all
+open contacts in $L$ now start in $T$.
+
+There are three factors to track when we sum over $D$ with $T,L$ fixed.
+First, the closed edges from $T$ to $V(H)\setminus D$ convert
+$a_U^{H[D]}(T)$ to $a_U^H(T)$. The exact probability of the contacts between
+$T$ and $S$ is $v^L \beta(T,S)$, and $\beta(T,S)a_U^H(T)=a_U^G(T)$.
+Second, all contacts from $D\setminus T$ to $S$ are closed. Each
+component $C$ of $D\setminus T$ therefore contributes
+\[
+                 k\,\beta(C,S)\bigl(1-\beta(C,T)\bigr),
+\]
+including its factor in $R_H(T,D)$. This is exactly the weight for
+joining the newly appended, last label $T$ in~\eqref{eq:assign}.
+Third, all edges from $D\setminus T$ to $V(H)\setminus D$ are closed.
+Thus $D\setminus T$ is a union of whole components in $H-T$.
+The weights to stay separate or to join an older label are unchanged
+when $T$ is appended. This is where using the earliest contact matters.
+
+Conversely, from a completion with the new label $T$ we recover $D$ as
+$T$ together with all components assigned to it. The sum over $D$ thus
+counts every new completion once. Its total weight is $Z_{S\cup T}^G$.
+Dividing by $Z_S^G$ gives~\eqref{eq:transition}, proves that the row sums
+to one, and leaves exactly the asserted completion law. The unobserved
+retention variable, when present, now decides whether to merge $T$
+and its assigned components with its parent. Its parameter is independent
+of the new completion. Iterating to exhaustion and then tossing all the
+independent coins proves the theorem. The replacement is valid for every
+choice of $i$ at the given history.
+\end{proof}
+
+\begin{example}[A single edge]
+Take two vertices joined by an edge of activity $v$. The first group
+contains both vertices with probability $v/(1+v)$. Otherwise the next
+group chooses a parent with probability $v/(q+v)$. The final connection
+probability is
+\[
+       \frac{v}{1+v}+\frac{1}{1+v}\frac{v}{q+v}(1-q)=\frac{v}{q+v}.
+\]
+Even here the two vertices can connect either within a group or across
+a retained parent edge.
+\end{example}
+
+\section{The covariance of two connections}\label{sec:cov}
+Let $\cF$ record the groups and the forest before retention. For $X$ and
+$Y$ as in~\eqref{eq:question}, let $P_X,P_Y$ be the edge sets of the
+corresponding forest paths. Write $h_X=k^{|P_X|}$ if the path exists
+and $h_X=0$ otherwise, and likewise for $h_Y$. A pair in one group has an
+empty path and conditional connection probability one.
+
+\begin{prop}[Shared edges]\label{prop:coins}
+For every order,
+\begin{align}
+   \cov_{\rc}(X,Y)&=\cov(h_X,h_Y)+L,\label{eq:total}\\
+   L&=\E\left[k^{|P_X\cup P_Y|}
+                     \bigl(1-k^{|P_X\cap P_Y|}\bigr)\right]\ge0.
+   \label{eq:overlap}
+\end{align}
+The integrand is zero if either path is absent. If $a$ is chosen first
+and $b$ next whenever still uncovered, let $T_1$ be the first group,
+$C_u$ the final block of $u$, and
+\[
+ J=\{C_a\ne C_b,\ \{C_c,C_d\}=\{C_a,C_b\}\}.
+\]
+Then
+\begin{equation}\label{eq:seed}
+ L=k\,\Prob(J,\ h_X=k)=k\,\E\bigl[\ind_J(1-\beta(T_1,C_b))\bigr],
+\end{equation}
+with the last integrand defined to be zero outside $J$.
+\end{prop}
+\begin{proof}
+Given $\cF$, if both paths exist, joint success occurs exactly when every
+edge of their union survives. Subtracting $h_Xh_Y$ and using total covariance gives
+\eqref{eq:total}--\eqref{eq:overlap}. With the prescribed first two choices,
+$h_X$ is $0$, $1$ or $k$. Only the last case can contribute to $L$.
+Then $P_X$ is a single edge $e$. If $P_Y$ uses $e$ and has length $r$,
+the conditional covariance is $q k^r$. Event $J$ requires precisely
+that $e$ fail and all other edges of $P_Y$ survive, of probability
+$q k^{r-1}$. If $P_Y$ does not use $e$ or is absent, $J$ is impossible
+when $h_X=k$. This gives the first equality of~\eqref{eq:seed}.
+
+After the first group, use the completion experiment in the proof of
+Theorem~\ref{thm:ordered}. On $J$, the block $C_b$ is a whole exterior
+component that stayed separate. For any fixed set of contacts of this
+component to $T_1$, the factor for staying separate is $q$. An empty set
+pays the component factor, and a nonempty set pays for a failed coin.
+Thus given $T_1$ and the final partition on $J$, these contact edges
+retain their independent law. The replacement step preserves their
+exact set, and $h_X=k$ occurs precisely when that set is nonempty.
+This proves the last equality.
+\end{proof}
+
+The first group in~\eqref{eq:seed} can itself be integrated out.
+Given a final partition $\pi$ of positive probability, write $D$ for
+its block containing $a$. For $a\in T\subseteq D$,
+\begin{equation}\label{eq:posterior}
+  \Prob(T_1=T\mid\pi)=
+       \frac{a_{\{a\}}^{G[D]}(T)\,R_G(T,D)}{q\tau_G(D)}.
+\end{equation}
+Indeed, in the expansion of~\eqref{eq:full} the cut factor and the weight
+of the specified exterior partition are common to every $T$. Cancelling
+them gives~\eqref{eq:posterior}, normalized by Lemma~\ref{lem:block}.
+Hence $L$ depends only on the first two choices of vertices, regardless
+of how the rest are ordered.
+
+\begin{corollary}[Conditioning on a union]\label{cor:union}
+Use the same first two choices. Let $S$ be the union of the groups
+selected through the first time that $a,b$ are both covered. Write
+$x(S)=\Prob(X=1\mid S)$, $p=\rc(X=1)$, and $j=\rc(J)$. Let $f(S)$ be the
+probability of $c\sim d$ in the completion experiment with $S$ treated as
+a single label. Then
+\begin{equation}\label{eq:union}
+       \cov_{\rc}(X,Y)=p j+\cov\bigl(x(S),f(S)\bigr).
+\end{equation}
+\end{corollary}
+\begin{proof}
+In the final partition merge the blocks of $a,b$ and write $Y^+$ for
+the new connection indicator of $c,d$. We have $Y^+=Y+\ind_J$ and
+$XY^+=XY$. Given the initial one or two groups, merging their labels gives
+exactly the completion law with label $S$, since the assignment weights
+in~\eqref{eq:assign} telescope. The merge erases the effect of the coin
+between these groups, and future groups can never unite two earlier
+trees. Thus even given the initial groups, their parent choice and $X$,
+the conditional mean of $Y^+$ is $f(S)$. It follows that
+$\E f(S)=\rc(Y=1)+j$ and $\E[x(S)f(S)]=\E_\rc[XY]$.
+\end{proof}
+
+Equations~\eqref{eq:total} and~\eqref{eq:union} isolate two different
+remainders. A lower bound $-pj$ for the covariance in~\eqref{eq:union}
+would suffice for~\eqref{eq:question}. Even on a tree, $f$ need not be
+nondecreasing under set inclusion. Take a star with center $u$ and
+leaves $a,c,d$, and let $s_i=v_{ui}/(q+v_{ui})$. With $S=\{a\}$ the two
+queried leaves must both connect to $u$ in the exterior tree. The
+contact at $u$ contributes the same total weight in every exterior
+configuration. With $S=\{a,u\}$ the two leaves must instead join the label
+separately. Consequently
+\[
+         f(\{a\})=s_cs_d,\qquad f(\{a,u\})=k^2s_cs_d.
+\]
+This example concerns the set function on all nonempty labels. It makes
+no assertion about the sign of the averaged remainder.
+
+\newpage
+\section{The limit of the ordered construction}\label{sec:limit}
+We now connect the forest on groups to the ordinary forest on the original
+vertices. In this section $v_e=q w_e$. For $S\ne\varnothing$, let $G/S$
+identify all of $S$ to one vertex, discarding loops and keeping parallel
+edges distinct. Put $G/\varnothing=G$, and write $U_S$ for the sum of
+$w^F$ over spanning forests of $G/S$.
+
+\begin{prop}[Path exploration]\label{prop:paths}
+As $q\downarrow0$, an uncovered vertex $i$ either starts a new singleton
+group, of probability $U_{S\cup\{i\}}/U_S$, or attaches to $S$ along a
+simple path $P$ from $i$ ending at its first vertex of $S$. Each such
+path has probability
+\begin{equation}\label{eq:path}
+          w^{E(P)}\,\frac{U_{S\cup T}}{U_S},\qquad T=V(P)\setminus S.
+\end{equation}
+Paths giving the same $(T,L)$ are summed in the limit of the transition.
+Retaining the path identities reconstructs the edge law $\Prob_w$.
+\end{prop}
+\begin{proof}
+For fixed $S$, counting the components untouched by $S$ as in~\eqref{eq:ZS}
+gives
+\[
+             Z_S^G=q^{|V|-|S|}\bigl(U_S+O(q)\bigr).
+\]
+Indeed for nonempty $S$ the count is the number of components after
+identification minus one. The leading edge sets have cycle rank zero in
+the quotient. The product-law denominator is $1+O(q)$. For $S=\varnothing$
+the same formula follows directly from the cycle rank in $G$.
+
+In~\eqref{eq:a}, connected sets $J$ of least size on $T$ are trees.
+The tree formula in Lemma~\ref{lem:marked} supplies a factor
+$q(1+w_e)$ for each edge outside the minimal subtree spanning the marks.
+Hence
+\begin{equation}\label{eq:leading}
+ a_U^G(T)=q^{|T|}\left(
+   \sum_{\substack{J\ {\rm tree\ on}\ T\\
+                J\ {\rm minimal\ spanning}\ U}}w^J+O(q)\right),
+\end{equation}
+where minimal means that pruning any edge would disconnect some two
+marks. A singleton with one mark qualifies. Larger connected sets
+contribute to the error because $D_U(J)$ stays bounded.
+
+If $L=\varnothing$, there is only one mark and only $T=\{i\}$ persists.
+For $L\ne\varnothing$, $\ell(L)v^L=q^{|L|-1}w^L$, so exactly one contact
+can survive in the limit. The tree in~\eqref{eq:leading} is then a path
+from $i$ to the contact endpoint in $T$, possibly of length zero. The
+contact completes the path to $S$. This proves~\eqref{eq:path}.
+
+To see the edge-law assertion, take a forest with weights $w$ on $G/S$.
+If $i$ is disconnected from the identified vertex, identifying $i$ with
+it is a weight-preserving bijection to forests on $G/(S\cup\{i\})$.
+When $S$ is empty the first vertex simply starts a singleton.
+Otherwise, on the connection event there is a unique path to the
+identified vertex. Forests containing a particular path correspond by
+contraction to forests on $G/(S\cup T)$, after factoring out $w^{E(P)}$.
+In both cases the remaining conditional law is the same weighted forest
+law on the new quotient. Iteration proves the claim.
+\end{proof}
+
+\begin{example}[Two routes on a triangle]
+For a triangle with $w_e=1$, there are seven forests. Start with
+$S=\{a\}$ and choose $b$ next. Identifying $a,b$ leaves two parallel
+edges and hence three forests. The probabilities of starting a singleton,
+taking the edge $ba$, and taking the path $b,c,a$ are respectively
+$3/7$, $3/7$ and $1/7$.
+\end{example}
+
+\newpage
+\section{Three-point connectivity in unrooted forests}\label{sec:three}
+Let $M$ be the weighted graph Laplacian with conductances $w$ and $\mathcal Z=U_\varnothing$. Define
+\[
+ g(s)=\E_w\prod_{C\in\cC(F)}\left(1+\sum_{i\in C}s_i\right),\qquad
+ g_\lambda(s)=\frac{1}{\mathcal Z}
+  \prod_{e=ij\in E}(1-\lambda_e\partial_i\partial_j)
+          \det(I+M+\diag s).
+\]
+We vary $\lambda_e\ge0$ while keeping $M$ and $\mathcal Z$ fixed.
+A real polynomial is real stable if it does not vanish when every
+variable has positive imaginary part. Subscripts on a polynomial
+without a parameter denote partial derivatives. Write
+$\Delta_{ij}(g)=g_i g_j-g g_{ij}$, including $\Delta_{ii}(g)=g_i^2$
+for multiaffine $g$.
+
+\begingroup
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\begin{lemma}[Stability and variation]\label{lem:variation}
+We have $g_w=g$. Each $g_\lambda$ is multiaffine and real stable.
+For distinct $b,c$ and every real $s$,
+\begin{equation}\label{eq:variation}
+         \Delta_{bc}(g)\ \ge\
+           \sum_{e=bj}w_e\,\Delta_{jc}(g_b)\ \ge\ 0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We recall the argument of~\cite[star theorem, equation (25)]{Liu}.
+Add a vertex with links of weights $1+s_i$. By the matrix-tree theorem,
+$\det(I+M+\diag s)$ sums forests with one root per tree weighted by $1+s_i$.
+Each endpoint selected by the operators must be a root in a distinct tree.
+Adding back the selected edges leaves each resulting tree $C$ with either a
+free root or a distinguished edge carrying a minus sign. Deleting such an
+edge recovers the two rooted pieces. For $\lambda=w$ the factor besides
+the edge weights is
+$\sum_{i\in C}(1+s_i)-(|C|-1)=1+\sum_{i\in C}s_i$.
+
+For $\Im s_i>0$ the matrix has positive definite imaginary part, hence is invertible.
+The multiaffine symbol of $1-\lambda_e\partial_i\partial_j$ is
+\[
+       \big((s_i+t_i)(s_j+t_j)-\lambda_e\big)
+                  \prod_{r\ne i,j}(s_r+t_r).
+\]
+Two numbers in the open upper half-plane cannot have nonnegative real
+product. The stability-preserver theorem of Borcea and
+Br\"and\'en~\cite[Theorem 1.1]{BB} applies. The top monomial survives, so
+the result is nonzero. Specialization at real values and differentiation
+preserve stability or give zero, by limits from the upper half-plane.
+For a real bivariate multiaffine polynomial $A+Bx+Cy+Dxy$, stability
+implies $BC-AD\ge0$ by solving for $x$ at a nonreal $y$ in the upper
+half-plane.
+
+Set the operator coefficients at $b$ equal to zero, leaving the others
+at $w$. The resulting polynomial is
+$g^*=g+\sum_{e=bj}w_e g_{bj}$, since two of the removed derivatives
+would both differentiate in $b$. We have $g^*_b=g_b$ and
+$g^*_{bc}=g_{bc}$. Consequently
+\[
+       0\le\Delta_{bc}(g^*)=\Delta_{bc}(g)
+                              -\sum_{e=bj}w_e\Delta_{jc}(g_b).
+\]
+Each summand is nonnegative, including the square when $j=c$.
+\end{proof}
+
+\subsection{The discriminant}
+Set $x=p_{ab}$, $y=p_{ac}$, $z=p_{bc}$ and $t=T$. In $g$ the coefficient
+of $s_as_b$ is $1-x$, and that of $s_as_bs_c$ is the probability
+$1-x-y-z+2t$ that the three vertices lie in different trees.
+At $s_a=s$ with all other coordinates zero, we obtain
+\begin{align}
+ 0\le\Delta_{bc}(g)
+   &=\bigl(1+(1-x)s\bigr)\bigl(1+(1-y)s\bigr)
+         -(1+s)\bigl(1-z+(1-x-y-z+2t)s\bigr)\notag\\
+   &=z(1+s)^2-2t s(1+s)+xy s^2.\label{eq:quad}
+\end{align}
+Taking $s=A/(B-A)$ and multiplying by $(B-A)^2$ gives
+$zB^2-2tAB+xy A^2\ge0$ for all real $A,B$, by continuity on the diagonal.
+For $z>0$, take $(A,B)=(z,t)$ to obtain~\eqref{eq:three}.
+If $z=0$, then $t=0$.
+
+\newpage
+\subsection{How equality propagates}
+\begin{lemma}\label{lem:zero}
+At any real $s$ with $\Delta_{bc}(g)=0$ and $g_b\ne0$, every neighbor
+$j$ of $b$ satisfies $\Delta_{jc}(g)=0$.
+\end{lemma}
+\begin{proof}
+At this minimum, $\partial_j\Delta_{bc}(g)=0$. By~\eqref{eq:variation} and $w_e>0$,
+$\Delta_{jc}(g_b)=0$ for each neighbor. The product rule gives
+\[
+ g_b^2\Delta_{jc}(g)=(g_b g_j+g g_{bj})\Delta_{bc}(g)
+             -g_b g\,\partial_j\Delta_{bc}(g)+g^2\Delta_{jc}(g_b).
+\]
+This identity also holds for $j=c$. Division by $g_b^2$ proves the claim.
+\end{proof}
+
+\endgroup
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:three}]
+If there is a common separator $m$, the subgraphs formed by each
+component of $G-m$ together with $m$ share only that vertex.
+The forest measure factors over these subgraphs, since every cycle
+lies in just one. Write $u_i=p_{im}$, taking $u_m=1$.
+Then $p_{ij}=u_i u_j$ for distinct marks and $T=u_a u_b u_c$.
+This proves equality, in particular on trees.
+
+For the converse assume the marks belong to one component and equality
+holds. The probabilities of their joint and pairwise connections are
+positive. Define
+\[
+      r_a=T/p_{bc},\qquad r_b=T/p_{ac},\qquad r_c=T/p_{ab}.
+\]
+They lie in $(0,1]$, with $p_{ij}=r_i r_j$ on distinct marks and
+$T=r_a r_b r_c$. If $r_a=1$, every $b,c$ path passes through $a$.
+Otherwise a simple path avoiding $a$, taken as the entire edge set of
+the forest, would have positive probability and contradict $T=p_{bc}$.
+The same applies to either other mark.
+
+Suppose all three ratios are below one. Evaluate at $s_a=1/(r_a-1)$,
+with all other fields zero. Then
+\[
+ g=1+s_a\ne0,\qquad
+ \frac{g_i}{g}=1-\frac{p_{ai}}{r_a}\quad(i\ne a),\qquad
+ \Delta_{ac}(g)=p_{ac}>0.
+\]
+In particular $g_b,g_c\ne0$, while~\eqref{eq:quad} gives
+$\Delta_{bc}(g)=0$. Along any simple path from $b$ to $c$, apply
+Lemma~\ref{lem:zero} repeatedly with the second index fixed at $c$.
+Some first vertex $i$ must have $g_i=0$, since otherwise propagation
+reaches $\Delta_{cc}(g)=g_c^2>0$. This vertex differs from $a,b,c$,
+and it satisfies $p_{ai}=r_a$ and $\Delta_{ic}(g)=0$.
+
+Put $u=p_{ic}$, $v=p_{ai}p_{ac}$ and $t_*=\Prob_w(a\sim i\sim c)$.
+Applying~\eqref{eq:quad} to $a,i,c$ at the same field and using the
+inequality just proved yields
+\[
+      u r_a^2-2t_*r_a+v=0,\qquad t_*^2\le uv.
+\]
+It follows that $(t_*-u r_a)^2\le0$, so $t_*=u r_a$ and $v=r_a t_*$.
+Thus $t_*=p_{ac}$ and $p_{ic}=r_c$. In particular every $a,c$ path
+passes through $i$.
+
+There can be at most one such vertex. If two occurred, say $i$ before
+$i'$ on a simple $a,c$ path, every $a,i'$ path would pass through $i$.
+Indeed a path avoiding $i$ followed by the suffix from $i'$ to $c$
+would give a walk from $a$ to $c$ avoiding $i$. Taking only the prefix
+to $i$ as a forest gives $p_{ai}>p_{ai'}$, contradicting their common
+value $r_a$. The same $i$ must therefore occur on every $b,c$ path.
+
+Finally $i$ separates $c$ from both $a$ and $b$. Factoring the forest
+law at $i$ gives
+\[
+         T=p_{ic}\Prob_w(a\sim b\sim i).
+\]
+Since $p_{ic}=r_c$, the last probability equals $p_{ab}$.
+Every $a,b$ path therefore also passes through $i$. This completes
+the characterization. If the three marks are not in one component,
+the vanishing assertion is immediate.
+\end{proof}
+
+\newpage
+\topic{A boundary of the result}
+For the triangle with all three activities equal to one in the
+random-cluster law, put $D=q^2+3q+4$. The three-point probability is
+$4/D$, and each pair probability is $(q+4)/D$. The difference between
+the square of the former and the cube of the latter is
+\[
+               \frac{16D-(q+4)^3}{D^3}=\frac{q^2(4-q)}{D^3}>0
+               \qquad(0<q<1).
+\]
+Thus the sharp bound for unrooted forests fails at positive $q$.
+The representation of Theorem~\ref{thm:ordered} still holds in this
+range, with randomness in both the groups and their connecting forest.
+
+\section{Verification and scope}\label{sec:checks}
+The repository \repo{} contains the source, the checks
+below and their inputs. The general proofs are independent of the tests.
+
+For each of the 64 labelled simple graphs on four vertices we fixed
+rational parameters and compared all 24 orders with direct enumeration
+of the random-cluster partition. Five more weighted graphs, including
+a multigraph, contributed six orders each. All 1,566 comparisons used
+exact arithmetic. The checks include~\eqref{eq:seed} and the conditional
+factorization in Corollary~\ref{cor:union}. We checked the latter for 5,332
+positive-mass unions across all runs. A separate enumeration tested
+2,220 transitions of Proposition~\ref{prop:paths} on 67 graphs.
+
+For the unrooted forest measure, we enumerated forests on one
+representative of each connected simple graph on three to six vertices
+and each connected simple graph on seven vertices with at most nine
+edges. For each graph we used unit weights and a deterministic second
+assignment. Of 20,212 triples across 718 weighted inputs, 7,002 attained
+equality. In every case the separator test agreed with equality.
+A Lean file checks eleven algebraic statements, including the quadratic
+calculation and the zero-propagation step. The combinatorial and
+stability arguments are given in the text.
+
+\topic{Contributions and use of AI}
+Junbo Niu directed the investigation and chose the research problem. OpenAI Codex and its research agents developed mathematical
+arguments, wrote and ran verification code, and drafted and revised the
+manuscript. This preprint has not been peer reviewed.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

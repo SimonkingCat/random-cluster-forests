@@ -1,0 +1,42 @@
+\begin{thebibliography}{1}
+
+\bibitem{BB}
+Julius Borcea and Petter Br{\"a}nd{\'e}n.
+\newblock The {Lee--Yang} and {P{\'o}lya--Schur} programs. {I}. {L}inear
+  operators preserving stability.
+\newblock {\em Inventiones Mathematicae}, 177(3):541--569, 2009.
+\newblock \doilink{10.1007/s00222-009-0189-3}.
+
+\bibitem{CR}
+Recep~Altar {\c C}i{\c c}eksiz and Mohan Ravichandran.
+\newblock Negative correlations for forests and the {$q<1$} random cluster
+  model, 2026.
+\newblock \arxivlink{2610.00549v1}.
+
+\bibitem{Guo}
+Heng Guo.
+\newblock Counterexamples to negative correlation in the random-cluster model
+  for {$0\leq q<1$}.
+\newblock Hexagon, 29 November, 2026.
+\newblock \href{https://hexagonmath.org/2611.01368v1}{Hexagon 2611.01368v1}.
+
+\bibitem{Liu}
+Lijia Liu.
+\newblock Random-cluster connectivity correlation for {$0<q<1$}.
+\newblock Zenodo, 19 December, 2026.
+\newblock \doilink{10.5281/zenodo.25419275}.
+
+\bibitem{OpenAI}
+{OpenAI}.
+\newblock Self-dual random-cluster interfaces below one.
+\newblock Preprint, 23 September, 2026.
+\newblock
+  \href{https://github.com/openai/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/Self-dual-random-cluster-interfaces-below-one-September-23-2026/paper.pdf}{Archived
+  manuscript, \texttt{fd4aeeb}}.
+
+\bibitem{Purbhoo}
+Kevin Purbhoo.
+\newblock Negative correlation for spanning forests, 2026.
+\newblock \arxivlink{2612.21051v1}.
+
+\end{thebibliography}

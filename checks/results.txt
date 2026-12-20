@@ -1,0 +1,26 @@
+partition.py
+Python 3.9.6
+Four vertices {'forests': 38424, 'coin outcomes': 89280, 'conditional factorizations': 4992, 'full partition laws': 1536, 'transitions': 5376, 'graphs': 64}
+PASS total {'forests': 64103, 'coin outcomes': 213352, 'conditional factorizations': 5332, 'full partition laws': 1566, 'transitions': 7170, 'graphs': 69}
+
+path_limit.py
+Python 3.9.6
+PASS {'quotients': 1096, 'transitions': 2220, 'path or singleton masses': 5790, 'graphs': 67}
+
+three_point.py
+Python 3.12.11 networkx 3.5
+Counter({'edge propagation': 32340, 'slope': 28280, 'triples': 20212, 'operator inequality': 11712, 'equality': 7002, 'graphs': 718})
+PASS
+
+ThreePoint.lean
+'ThreePoint.starRayleigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePoint.homogenized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePoint.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePoint.slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePoint.discriminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePoint.variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePoint.productRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePoint.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePoint.zeroCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePoint.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePoint.merged' depends on axioms: [propext, Classical.choice, Quot.sound]
