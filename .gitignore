@@ -1,5 +1,6 @@
 /build.*/
-/checks/__pycache__/
+/four-terminal/build.*/
+__pycache__/
 *.olean
 *.ilean
 .DS_Store
