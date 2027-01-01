@@ -1,0 +1,36 @@
+B [166377, 56347, 56347, 1, 148051, 96965, 1, 75001, 1, 26950, 124, 75001, 124, 99237, 199472]
+cut rows 60 min 58884788 strict 60
+F all rows 3 min 611432 strict 3
+exterior rows 24 min 48336376 strict 24
+triple rows 24 min 7772567/2 strict 24
+wired rows 36 min 2879915 strict 36
+D rows 24 min 495289857/2 strict 24
+T rows 12 min 493243743/2 strict 12
+panel F [611432, 67784416513, 67784416513]
+cut 60 terms 120 Abel base (0=recursion) {1: 60}
+exterior 24 terms 550 Abel base (0=recursion) {4: 4, 5: 11, 6: 2, 7: 4, 14: 1, 24: 2}
+triple 24 terms 584 Abel base (0=recursion) {4: 3, 5: 9, 6: 6, 7: 4, 20: 2}
+wired 36 terms 125 Abel base (0=recursion) {0: 2, 1: 2, 2: 10, 3: 10, 4: 3, 5: 4, 13: 2, 15: 1, 16: 2}
+D 24 terms 796 Abel base (0=recursion) {4: 2, 5: 14, 6: 6, 15: 2}
+T 12 terms 426 Abel base (0=recursion) {4: 2, 5: 8, 21: 2}
+root 135 terms 999 Abel base (0=recursion) {0: 5, 1: 42, 2: 12, 3: 10, 4: 15, 5: 30, 6: 9, 9: 2, 10: 2, 11: 2, 15: 4, 29: 2}
+two other disjoint pairings positive at all m
+F positive from m 7 Abel base 22
+F [(1, 6.114332228658343e-07), (2, -0.00030346969623228103), (3, -0.00018062158528137022), (4, -7.58097415836838e-05), (5, -2.3820697638086103e-05), (6, -3.0456232121514703e-06), (7, 3.437727276518015e-06), (8, 4.350211639027967e-06)]
+eight finite gates 1000 cov -1106708954139326661394527704260224872224066614524916370206464000000000000/4078055716171644291203653523392785063640410104233689321065987391372497336889 -0.0002713815188327715
+Marked M=023, event 0~1, all three marked blocks separate 479880 199036 33701 14744 slack -367638484
+Marked M=023, event 0~1, all three marked blocks separate 4864396 1967942 347771 148051 slack -35785534914
+V [198, 45, 45, 13, 29, 45, 1, 5, 1, 45, 5, 5, 5, 29, 26]
+Marked M=023, event 0~1, all three marked blocks separate 1762 1040 65 29 slack 16502
+V Z X Y J F exterior (497, 330, 330, 211, -4033, 3737)
+cut 60 terms 120 Abel base (0=recursion) {1: 60}
+exterior 24 terms 346 Abel base (0=recursion) {2: 4, 3: 16, 4: 4}
+triple 24 terms 356 Abel base (0=recursion) {3: 24}
+wired 36 terms 120 Abel base (0=recursion) {1: 12, 2: 20, 5: 4}
+D 24 terms 488 Abel base (0=recursion) {2: 8, 3: 16}
+T 12 terms 228 Abel base (0=recursion) {2: 4, 3: 8}
+root 135 terms 767 Abel base (0=recursion) {1: 51, 2: 10, 3: 64, 5: 8, 8: 2}
+tilted 1072 terms 19646 Abel base (0=recursion) {2: 362, 3: 694, 4: 16}
+two other disjoint pairings positive at all m
+F positive from m 2 Abel base 4
+F [(1, -0.01632734029934132), (2, 0.0009405303562480833), (3, 0.0011097118808276836), (4, 0.0004548089818249879), (5, 0.0001490261197917427), (6, 4.372144816038867e-05), (7, 1.1975857139537108e-05), (8, 3.131308139030414e-06)]

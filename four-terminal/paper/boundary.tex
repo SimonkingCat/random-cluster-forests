@@ -1,0 +1,101 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[width=157mm,height=242mm,top=27mm,headheight=15pt,footskip=24pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{16364A}
+\definecolor{accent}{HTML}{00685F}
+\usepackage[colorlinks,linkcolor=accent,citecolor=accent,urlcolor=accent,
+ pdfauthor={Junbo Niu},pdftitle={Four-terminal inequalities for random-cluster connectivity below one},
+ pdfsubject={Two-network gluing and the limits of parallel composition. Preprint v1. Not peer reviewed.}]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\itshape Four-terminal inequalities for random-cluster connectivity}
+\fancyhead[R]{\small\color{ink}Junbo Niu\hspace{1.5em}\thepage}
+\renewcommand{\headrulewidth}{0.32pt}
+\fancypagestyle{first}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\small 1}}
+\raggedbottom
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\widowpenalty=9000\clubpenalty=9000
+\newtheorem{theorem}{Theorem}\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\PiI}{\mathcal P}
+\newcommand{\Pin}{\mathcal I}
+\newcommand{\Reach}{\mathcal R}
+\newcommand{\Qu}{\mathcal Q}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ev}[1]{\mathbf 1_{\{#1\}}}
+\newcommand{\ind}[1]{\mathbf 1_{#1}}
+\newcommand{\ts}[1]{\texttt{#1}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\ord}{\preceq}
+\newcommand{\rnk}{\operatorname{rk}}
+\newcommand{\mc}[1]{\mathcal{#1}}
+\newcommand{\pin}{\{0,1,2,3\}}
+\newcommand{\sz}[1]{\lvert #1\rvert}
+\newcommand{\vct}[1]{\boldsymbol{#1}}
+\newcommand{\hdr}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\begin{document}
+\thispagestyle{first}
+\noindent{\small\color{accent}\textsc{Probability and combinatorics}\hfill Preprint v1 \(\cdot\) 2 January 2027}
+\par\smallskip\noindent{\color{ink}\rule{\linewidth}{0.55pt}}
+\begin{center}
+{\fontsize{22}{25}\selectfont\bfseries\color{ink} Four-terminal inequalities for\\[3pt]
+random-cluster connectivity below one\par}
+\vspace{9pt}
+{\large Junbo Niu\par}
+\end{center}
+\begin{abstract}
+We study the covariance of two pair connections in the free random-cluster model
+with \(0<q<1\). Join two disjoint four-terminal networks to four query vertices by
+eight edges. If each network contains a complete graph on its terminals with
+edge activities at least \(2/3\), every coefficient of the covariance numerator
+in the eight joining activities is nonnegative. The interiors have arbitrary
+size and arbitrary positive activities. Under the weaker assumption that the
+two networks separately satisfy the queried inequality, we certify 207 of the
+351 nontrivial symmetry classes of coefficients. The proofs combine marked
+component comparisons with exact matrix certificates.
+
+We also exhibit a positive table of partition weights at \(q=1/2\). Its
+covariance is \(-4033/247009\), yet every parallel power of order at least
+two has positive covariance. At every positive order the table passes a
+specified family of 1,387 tests. We prove the infinite assertion by summation
+by parts. Realizability of this table by a graph is unknown.
+\end{abstract}
+
+\section{The question and the interface}\label{sec:question}
+For a finite undirected graph \(G=(V,E)\) with activities \(z_e>0\), let
+\[
+   w(S)=q^{k(S)}\prod_{e\in S}z_e,\qquad
+   Z=\sum_{S\subseteq E} w(S),\qquad P(S)=w(S)/Z.
+\]
+Here \(k(S)\) counts the components of \((V,S)\), including isolated vertices.
+Let \(0,1,2,3\) be distinct vertices. Write \(X=\ev{0\sim1}\),
+\(Y=\ev{2\sim3}\) and let \(Z_{ij}\) be the mass of \(X=i,Y=j\).
+The question of {\c C}i{\c c}eksiz and Ravichandran~\cite[Conjecture 6.3]{CR}
+asks for the sign of
+\begin{equation}\label{eq:F}
+ F=Z_{11}Z_{00}-Z_{10}Z_{01}=Z^2\Cov_P(X,Y)
+\end{equation}
+for \(0<q<1\). We prove nonnegativity for a class of networks with two
+arbitrarily large interiors. We then ask which information about one interior
+can be recovered from the signs of tests on its parallel powers. The general
+conjecture is not settled here.
+
+\input{statements}
+\input{comparison}
+\input{coefficients}
+\input{powers}
+\input{endmatter}
+\end{document}

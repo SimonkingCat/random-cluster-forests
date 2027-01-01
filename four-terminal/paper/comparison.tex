@@ -1,0 +1,228 @@
+\section{What a graph imposes on a terminal table}\label{sec:graphs}
+We use two operations. Marking a set changes the statistical weight.
+Identifying vertices changes connectivity as well. Keeping these operations
+separate allows us to compare an event in one graph with an event in a
+quotient of the same graph.
+
+\subsection{A polynomial for avoiding a root}
+On a finite graph \(G\), use independent edges with opening probabilities
+\(z_e/(1+z_e)\) as reference law \(\nu\). Write \(k=1-q\),
+\(x_C=\prod_{i\in C}x_i\), and let \(x[W]\) set coordinates in \(W\)
+to zero. Products below run over the open components \(C\).
+For a nonempty set \(A\) and a partition \(\rho\) of \(A\), put
+\begin{align}
+ L_G(x)&=\E_\nu\prod_C(1-kx_C),\label{eq:site}\\
+ N_{A,\rho}(x)&=\E_\nu\!\left[\ev{\Pi_A=\rho}
+       \prod_{C\cap A\ne\varnothing} qx_C
+       \prod_{C\cap A=\varnothing}(1-kx_C)\right].\label{eq:escape}
+\end{align}
+Here \(\Pi_A\) denotes the random partition. Attach a new root, with
+independent closure probabilities \(x_i\) for its incident edges in the
+reference law. In the resulting free random-cluster measure the probability
+of \(\rho\) with all of \(A\) avoiding the root is \(N_{A,\rho}/L_G\).
+Indeed, each component keeps its factor \(q\) precisely if every edge to
+the root is closed. The root component contributes a common factor.
+
+\begin{lemma}[Marked expansion]\label{lem:expand}
+There are nonnegative numbers \(a^G_\rho(W)\) such that
+\begin{equation}\label{eq:exp}
+ N_{A,\rho}(x)=\sum_{W\supseteq A}a^G_\rho(W)x_W L_G(x[W]).
+\end{equation}
+If \(A\subseteq W\subseteq D\subseteq V\), then
+\(a^G_\rho(W)=\beta(W,V\setminus D)a^{G[D]}_\rho(W)\), where
+\(\beta(U,U')\) is the reference probability that all edges between the two
+disjoint sets are closed.
+\end{lemma}
+
+\begin{proof}
+This is the prescribed-partition version of the marked expansion
+in~\cite{Liu}. We give the coefficient argument. Initially remove loops.
+Put \(\gamma(W)=\prod_{i\in W}\prod_{e\ni i}(1+z_e)^{-1}\), counting
+edges inside \(W\) twice. Let \(c_1(B)\) and \(c_0(B)\) count components
+of \((W,B)\) meeting and missing \(A\). With \(z^D=\prod_{e\in D}z_e\),
+the required coefficient is
+\begin{equation}\label{eq:marked}
+ a^G_\rho(W)=\gamma(W)\!\!
+ \sum_{\substack{D\subseteq E(G[W])\\
+       \text{each component of }(W,D)\text{ meets }A}}\!\!
+ z^D\sum_{\substack{B\subseteq D\\\Pi_A(B)=\rho}}
+          q^{c_1(B)}(-k)^{c_0(B)}\prod_{e\in B}(1+z_e).
+\end{equation}
+To verify it, first extract the coefficient of \(x_U\) in \(N\).
+The selected components fill \(U\), so all cut edges are closed. Taking
+out \(\gamma(U)\) leaves an extra factor \(1+z_e\) for each internal edge.
+Expand this factor on edges outside the open set \(B\), calling the union
+of \(B\) and the extra selected edges \(D\). Group the components of \(D\)
+meeting \(A\) into \(W\). The remaining components give the coefficient
+of \(x_{U\setminus W}\) in \(L_G(x[W])\). The factors on edges between
+the two parts occur once from each endpoint. This proves~\eqref{eq:exp}
+and the displayed formula gives locality.
+
+For nonnegativity, a required block spanning two components of \(D\)
+makes the summand zero. Otherwise the inner sum factors over connected
+components of \(D\). Delete and contract a nonbridge nonloop edge, giving
+multipliers \(1,1+z_e\). Carry all labels to their images, assigning zero
+if different required blocks coincide. A loop gives \(2+z_e\).
+On a tree an unmarked leaf contributes \(1+z_e-k>0\). At a marked leaf
+the open branch contracts as above. In the closed branch the labels there
+must form one complete block, contributing \(q\), and the smaller tree
+still has a mark unless all marks were at the leaf. In that last case
+remove unmarked leaves first. A single marked vertex gives \(q\) for a
+compatible prescription. This proves the claim.
+\end{proof}
+
+\begin{corollary}\label{cor:series}
+The ratio \(N_{A,\rho}/L_G\) has a power series with nonnegative
+coefficients converging throughout the closed unit cube. In a free graph,
+adding or strengthening an edge incident to a vertex \(i\) cannot decrease
+the probability that \(i\) is connected to a fixed vertex \(j\).
+\end{corollary}
+\begin{proof}
+For \(A=\{i\}\), \(N_i=-(q/k)x_i\partial_i L_G\). By multiaffinity,
+\begin{equation}\label{eq:ratio}
+ \frac{L_G(x)}{L_G(x[i])}
+ =1-\frac{k}{q}\sum_{W\ni i}a_i^G(W)x_W
+                           \frac{L_G(x[W])}{L_G(x[i])}.
+\end{equation}
+Induct on the number of coordinates left free, starting with a constant.
+On the right each quotient telescopes by zeroing the remaining coordinates
+of \(W\) one at a time, with \(i\) already zero. The subtracted series has
+nonnegative coefficients and value less than one since both polynomials
+on the left are positive. The geometric series gives the result for the
+reciprocal quotient. Telescope again in~\eqref{eq:exp}. For the last claim
+delete \(i\), reattach it as the root, and take \(A=\{j\}\). Strengthening
+a root edge decreases its reference closure probability.
+\end{proof}
+
+\subsection{An exterior event and an observation from marked vertices}
+For \(M\subseteq V\), let \(\mu_M\) have density
+\(q^{c_0(S,M)}/\mathcal Z_M\) with respect to \(\nu\), where \(c_0(S,M)\)
+counts components missing \(M\) and \(\mathcal Z_M=\E_\nu q^{c_0(S,M)}\).
+Write \(\E_M\) for expectation. The free law is \(\mu_\emptyset\).
+On a free table the change of weight is proportional to \(q^{-|\Pi_M|}\).
+For \(T\subseteq M\), write \(\Reach_T\) for all vertices and open edges
+in components touching \(T\). The following comparison will also specify
+a class of tests on abstract tables.
+
+\begin{proposition}[Exterior comparison]\label{prop:external}
+Let \(\varnothing\ne T\subseteq M\), \(A\cap T=\varnothing\).
+Let \(H\) prescribe a partition \(\rho\) of \(A\) with all of \(A\) avoiding
+\(T\). For every increasing function \(g\) of \(\Reach_T\), ordered by
+subgraph inclusion,
+\begin{equation}\label{eq:ext}
+         \E_M[\ind H g]\le \mu_M(H)\E_M g .
+\end{equation}
+\end{proposition}
+\begin{proof}
+We first give an identity for \(M=T\cup B\) with \(B\subseteq A\).
+Let \(b\) count the blocks of \(\rho\) meeting \(B\).
+For \(A\ne\varnothing\) and any function \(g\) of \(\Reach_T\),
+\begin{equation}\label{eq:visible}
+ \mathcal Z_M\E_M[\ind H g]=q^{-b}
+ \sum_{\substack{W\supseteq A\\W\cap T=\varnothing}}
+ a_\rho^G(W)\mathcal Z_{T\cup W}
+ \E_{T\cup W}\!\left[g\big(\Reach_T(S-W)\big)\right].
+\end{equation}
+Here \(S-W\) deletes the vertices of \(W\) and all incident edges.
+To see this, fix the vertex set \(D\) and the full open subgraph
+of \(\Reach_T\) on the left. It misses \(A\). With the internal probability
+and observation fixed, the remaining factor is
+\[
+ q^{-b}\beta(D,V\setminus D)\,N_{A,\rho}^{G-D}(\mathbf 1).
+\]
+Apply~\eqref{eq:exp} in \(G-D\). Its polynomial factor is
+\(\mathcal Z_W^{G-D}\), and locality gives
+\[
+ \beta(D,V\setminus D)a_\rho^{G-D}(W)
+ =\beta(D,V\setminus(D\cup W))a_\rho^G(W).
+\]
+In the law with marks \(T\cup W\), edges between \(D\) and \(W\)
+can now be integrated freely. Both sides of each such edge already meet
+marks and those edges are deleted in the observation. This gives exactly
+the mass of the same observed subgraph on the right of~\eqref{eq:visible}.
+
+We next prove that \(\E_U g(\Reach_T)\) is nonincreasing as
+\(U\supseteq T\) grows. For \(i\notin U\), changing the weight of the
+component of \(i\) gives
+\[
+ \mathcal Z_{U\cup\{i\}}\E_{U\cup\{i\}} g
+   = \mathcal Z_U\E_U g
+    +\frac{k}{q}\mathcal Z_U\E_U[\ev{i\text{ avoids }U}g].
+\]
+Apply~\eqref{eq:visible} to the last term with protected set \(U\),
+\(A=\{i\}\) and \(B=\varnothing\). The original observation is a function
+of the subgraph reachable from \(U\). Using also the identity for \(g=1\)
+expresses the new expectation as a convex combination of the old one,
+with positive weight, and expectations for \(U\cup W\) after deleting \(W\)
+from the observation. Fix a lower set of marks \(U_0\supseteq T\) and
+take a smallest maximizing superset. If it contains an extra \(i\), remove
+that \(i\) in the preceding identity. The first term is strictly below the
+maximum and all other terms are at most the maximum since deletion only
+shrinks \(\Reach_T\). This contradiction proves monotonicity.
+
+In~\eqref{eq:visible} each \(T\cup W\) contains \(M\). Deletion and
+monotonicity bound the expectation by \(\E_M g\). Use the same identity
+for the constant one to obtain~\eqref{eq:ext}. For general \(M\), refine
+\(H\) by specifying the blocks in \(A\cup M\) that meet \(A\).
+Let \(A'\) be their union and \(T'=M\setminus A'\). Each subevent is the
+prescribed partition on \(A'\) avoiding \(T'\), with \(T\subseteq T'\).
+Apply the case just proved, using the observation from the original
+\(T\), then sum. Empty \(A\) gives equality.
+\end{proof}
+
+\begin{corollary}\label{cor:free}
+In the free law put \(G_0=[r\sim s]\), and let \(H\) prescribe a partition
+of other vertices avoiding both \(r,s\). Then
+\(P(G_0H)\le P(G_0)P(H)\). Two pair events with a common endpoint have
+nonnegative covariance.
+\end{corollary}
+\begin{proof}
+Apply Proposition~\ref{prop:external} with \(T=M=\{r,s\}\) and
+\(g=\ind{G_0}\). The change from the free law multiplies the \(G_0\) row
+of the two-by-two event table by \(q\) relative to its complement. This
+preserves the determinant sign. For a third vertex \(t\), choose \(H\)
+to mean that \(t\) avoids \(r,s\). On \(G_0\) this is exactly failure of
+\(r\sim t\). The asserted covariance sign follows since \(H\subseteq[r\nsim t]\).
+\end{proof}
+
+\subsection{Compatibility inequalities}
+For \(\pi,D\in\PiI\), let \(\pi\ord D\) mean that \(\pi\) refines \(D\).
+For a stripped table \(h\) set
+\[
+ T_D(h)=\sum_{\pi\ord D}h_\pi,\qquad U=T_{\top}(h)
+\]
+with \(\top\) the one-block partition. Write \(D\wedge E\) for common refinement.
+
+\begin{lemma}\label{lem:cut}
+Every graph table satisfies
+\begin{equation}\label{eq:cut}
+ C_{D,E}(h)=U T_{D\wedge E}(h)-T_D(h)T_E(h)\ge0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We prove the comparison for any finite set of marked vertices \(M\),
+in the law \(\mu_M\). For a partition \(D\) of \(M\), compatibility means
+\(\Pi_M\ord D\). Its probability is nonincreasing in any edge activity
+incident to a mark. Indeed identify the block of \(D\) containing this mark
+as a root. This preserves the weight of each edge set and the compatibility
+event. If there are no other marks the claim is trivial. Otherwise let \(S\)
+be the other marks. On deleting the root, the probability in question is
+\[
+       \frac{\sum_{\rho\ord D|_S} q^{-|\rho|}N_{S,\rho}(x)}
+            {L(x[S])}.
+\]
+The denominator ignores the weights of components meeting \(S\), and
+compatibility in the numerator requires all of \(S\) to avoid the root.
+Use~\eqref{eq:exp}. Every \(W\) contains \(S\), hence
+\(L(x[W])/L(x[S])\) has a nonnegative series by~\eqref{eq:ratio}.
+This proves the monotonicity.
+
+Reveal an edge incident to a mark. Its open and closed branches are a
+contraction carrying the marks and a deletion. In either branch each event
+is still a compatibility event or is impossible. Both conditional
+probabilities are smaller in the open branch, by the activity comparison
+at infinity and zero. The between-branch covariance is nonnegative.
+Induction on the number of edges and total covariance complete the proof,
+since with no edge incident to a mark both events are fixed. Take \(M=I\)
+and clear the common denominator to obtain~\eqref{eq:cut}.
+\end{proof}

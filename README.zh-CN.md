@@ -1,5 +1,11 @@
 # 随机簇模型的森林表示与四点连通不等式
 
+> **独立预印本 · 2027 年 1 月 2 日**
+>
+> [四端网络论文，13 页](four-terminal/paper/boundary.pdf) · [一页中文导读](four-terminal/paper/guide-cn.pdf) · [证明证书与引用](four-terminal/)
+>
+> 新稿给出两侧内部规模不限时的充分条件，并证明增加并联份数仍可能掩盖单份的负号。一般猜想尚未在文中解决。
+
 **Junbo Niu** · 第二版 · 2026 年 12 月 20 日 · 研究预印本，未经同行评审
 
 [英文论文 PDF，23 页](paper/forests.pdf) · [英文主页](README.md) · [复算指南](checks/README.md) · [第二版核验记录](checks/verification-v2.txt)

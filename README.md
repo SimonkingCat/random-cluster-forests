@@ -1,5 +1,11 @@
 # Forest representations and four-point inequalities for random-cluster connectivity below one
 
+> **Companion preprint · 2 January 2027**
+>
+> [Four-terminal inequalities for random-cluster connectivity below one](four-terminal/paper/boundary.pdf) · [Guide in Chinese](four-terminal/paper/guide-cn.pdf) · [Proof certificates and citation](four-terminal/)
+>
+> This separate paper treats two networks with arbitrary interiors under sufficient conditions and gives a limitation of parallel composition. It does not settle the general conjecture.
+
 **Junbo Niu** · Version 2 · 20 December 2026 · Research preprint, not peer reviewed
 
 [Read the paper (PDF, 23 pages)](paper/forests.pdf) · [中文导读](README.zh-CN.md) · [Reproduce the calculations](checks/README.md) · [Bibliography](paper/references.bib)

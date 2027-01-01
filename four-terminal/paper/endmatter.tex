@@ -1,0 +1,87 @@
+\section{Verification and scope}\label{sec:verify}
+The exact checks are in the accompanying directory \ts{checks}. The script
+\ts{replay.sh} rebuilds the integer verifier and runs the following steps.
+
+\begin{itemize}
+\setlength{\itemsep}{3pt}
+\item \ts{parallel.cpp} constructs the partitions on twelve vertices by
+merging blocks. For the terminal cliques it sums over the 64 possibilities
+on each side separately before forming the two copies. It verifies
+\eqref{eq:cover} on all 351 orbit representatives.
+The implementation uses signed 128-bit accumulators for the matrices
+and checks the subtractions. The independently ordered calculation in
+\ts{partitions.py} verifies the 405 supplied decompositions again by
+pulling the gate matrices back through the two clique operations.
+\item \ts{templates.py} reconstructs \(\mathcal S\), checks~\eqref{eq:example}
+symbolically and verifies every subtraction in Table~\ref{tab:templates}.
+The rational denominators are cleared before the residual sign check.
+The 191 proper specializations are checked coefficient by coefficient in
+\ts{specialize.py}. All orbit lists can be reconstructed from the code.
+\item \ts{constraints.py} and \ts{powers.py} implement the table comparisons.
+The latter computes the exponential sums by exact arithmetic and checks
+the prefix conditions. Failure to find a valid tail certificate stops the
+calculation. A separate finite test in \ts{visible.py} checks
+\eqref{eq:visible} as an equality of observed edge distributions for
+all simple graphs on four vertices, with nonuniform activities and
+\(q=1/2,2/3\). This test is a check on the proof of the identity.
+\end{itemize}
+
+The optional Lean files verify 17 auxiliary statements, including the
+algebra of the quotient comparison, the cubic change of variables, and
+steps in the summation and recurrence arguments. The graph arguments and
+the exhaustive certificates are outside the Lean formalization.
+
+Two questions remain distinct. Can one remove the terminal clique
+hypothesis in Theorem~\ref{thm:all} by combining coefficients, possibly
+without proving their individual signs? Can one separate \(w^*\) from the
+normalized graph tables by an inequality that also sees interior edges?
+An answer to the second question would test which information disappears
+when a whole network is replaced by its boundary partition. Neither the
+orbit count nor the parallel-power calculation measures progress toward a
+proof for an arbitrary graph.
+
+\hdr{Provenance and assistance.}
+The marked-component argument builds on the author's work on ordered
+forest representations~\cite{Niu}. An expanded local draft of that work
+contains a related marked comparison. All graph arguments needed here
+are included above. OpenAI Codex assisted with mathematical derivations,
+the search for certificates and examples, implementation, verification
+and preparation of this manuscript. This preprint has not been
+peer reviewed.
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{4pt}
+\bibitem{Altes}
+S. Altes and R. Altes (research direction), with Perplexity Computer.
+\emph{Random-cluster connectivity on chains of vertex pairs}.
+Working paper, version 1.0, 16 December 2026.
+\href{https://github.com/SteveAltes/random-cluster-chains/blob/d3daaed8dbe84ec8adc947bfa3af942eca002fc2/paper.md}{Archived text, \ts{d3daaed}}.
+
+\bibitem{CR}
+R.\ A. {\c C}i{\c c}eksiz and M. Ravichandran.
+\emph{Negative correlations for forests and the \(q<1\) random cluster model}.
+2026. \href{https://arxiv.org/abs/2610.00549v1}{arXiv:2610.00549v1}.
+\href{https://arxiv.org/pdf/2610.00549v1\#page=35}{Conjecture 6.3, p.~35}.
+
+\bibitem{Kuprel}
+Kuprel. \emph{Two-copy version of the absolute-value bound of
+\#2245902}. Left to Solve discussion, 20 December 2026.
+\href{https://lefttosolve.com/api/desk/board?problem=random-cluster-connectivity-positive-correlation&since=2910135}{Note \#2910136}.
+
+\bibitem{Liu}
+L. Liu. \emph{Random-cluster connectivity correlation for \(0<q<1\)}.
+Zenodo preprint, version 4, 19 December 2026.
+\href{https://doi.org/10.5281/zenodo.25419275}{doi:10.5281/zenodo.25419275}.
+
+\bibitem{Niu}
+J. Niu. \emph{Forest representations and four-point inequalities for
+random-cluster connectivity below one}. Research preprint, version 2,
+20 December 2026.
+\href{https://github.com/SimonkingCat/random-cluster-forests/tree/54e715d40f378930704a42c6c9711a50398094ce}{Archived version, \ts{54e715d}}.
+
+\bibitem{OAI}
+OpenAI. \emph{Self-dual random-cluster interfaces below one}.
+Preprint, 23 September 2026.
+\href{https://github.com/openai/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/Self-dual-random-cluster-interfaces-below-one-September-23-2026/build/sections/01-pressure.tex}{Site pressure expansion, \ts{fd4aeeb}}.
+\end{thebibliography}

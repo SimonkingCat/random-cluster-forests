@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please use this citation for the four-terminal paper and its accompanying verification code."
+type: software
+title: "Exact checks for Four-terminal inequalities for random-cluster connectivity below one"
+authors:
+  - family-names: Niu
+    given-names: Junbo
+version: "1.0.0"
+date-released: "2027-01-02"
+repository-code: "https://github.com/SimonkingCat/random-cluster-forests"
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: Niu
+      given-names: Junbo
+  title: "Four-terminal inequalities for random-cluster connectivity below one"
+  year: 2027
+  month: 1
+  notes: "Preprint v1. Not peer reviewed."
+  url: "https://github.com/SimonkingCat/random-cluster-forests/blob/main/four-terminal/paper/boundary.pdf"

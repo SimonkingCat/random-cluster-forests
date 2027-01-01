@@ -1,0 +1,115 @@
+\subsection{Two four-terminal networks}
+Let \(A,B\) be vertex-disjoint graphs. In each graph distinguish four
+different vertices labelled \(a_i\) and \(b_i\), respectively, for \(i\in I=\pin\).
+Add four new vertices indexed by \(I\). The only edges added are
+\[
+                 a_i \ \xleftrightarrow{\ \alpha_i\ }\ i\
+                     \xleftrightarrow{\ \beta_i\ }\ b_i
+                    \qquad (i\in I).
+\]
+We call these eight edges the gates. In particular, a path between two
+query vertices can enter and leave either network several times. Write
+\(F=\sum_g F_g\,(\alpha,\beta)^g\) in the order
+\(\alpha_0,\ldots,\alpha_3,\beta_0,\ldots,\beta_3\).
+Each exponent is \(0,1\) or \(2\). Fix \(q\) and the interior activities
+when forming the coefficients.
+
+\begin{theorem}[Two networks with terminal cliques]\label{thm:all}
+Suppose that in each network every pair of its four terminals has a direct
+edge of activity at least \(2/3\). Additional interior edges are unrestricted.
+Then \(F_g\ge0\) for every \(g\) and every \(0<q<1\). Hence the two query
+events have nonnegative covariance for all gate activities.
+\end{theorem}
+
+The threshold is sufficient. Section~\ref{sec:cliques} gives a test on the
+two boundary tables that suffices even without direct terminal edges.
+An edge of activity zero can be omitted. Taking the coefficient of degree
+two in a gate identifies its ends in both copies. In particular one may put
+the first query pair directly in \(A\), the second in \(B\), and join the
+corresponding terminals by four edges. The new edges may also be replaced
+by private two-terminal networks. Indeed, after omitting the weights of
+components meeting their terminals, the masses for separation and connection
+give a common factor and an effective activity equal to their ratio
+(connection divided by separation).
+
+A gate word with \(g_i=g_{4+i}=0\) for some \(i\) contributes zero.
+Among the remaining \(8^4\) words, exchange the two networks, exchange the
+query pairs, and swap the members of either pair. The resulting group of
+order 16 has 351 orbits. This is a symmetry of statements for arbitrary
+inputs, with terminal labels and networks permuted along with the word.
+
+\begin{theorem}[Fewer hypotheses on the interiors]\label{thm:part}
+Suppose only that \(A\) and \(B\) are graphs with nonnegative \(F\) for
+their respective terminal pairs \(01,23\), at the given activities and \(q\).
+Then \(F_g\ge0\) on a set of 207 orbits specified in
+Section~\ref{sec:partial}. This set includes every word for which at most
+one index \(i\) has \(g_i+g_{4+i}>2\).
+\end{theorem}
+
+The assumption is available for strictly smaller graphs in a minimal
+counterexample argument at fixed \(q\). The theorem does not restrict the
+size or internal cycle rank of either graph. Its conclusion concerns selected
+coefficients. The other 144 orbits have no sign assigned by this proof.
+
+\subsection{An obstruction to recovering the sign}
+Write \(\PiI\) for the partitions of \(I\). Each block is encoded by its least
+element. The order used throughout, with indices starting at zero, is
+\begin{equation}\label{eq:order}
+\begin{gathered}
+\ts{0000}\quad\ts{0003}\quad\ts{0020}\quad\ts{0022}\quad\ts{0023}
+   \quad\ts{0100}\quad\ts{0101}\quad\ts{0103}\\
+\ts{0110}\quad\ts{0111}\quad\ts{0113}\quad\ts{0120}\quad\ts{0121}
+   \quad\ts{0122}\quad\ts{0123}.
+\end{gathered}
+\end{equation}
+For a graph the free table \(w_\pi\) is the total mass inducing \(\pi\).
+An abstract table is any nonnegative nonzero vector with these indices.
+Set \(r_\pi=4-|\pi|\), where \(|\pi|\) counts blocks. Up to a common
+factor, \(h_\pi=q^{r_\pi}w_\pi\) omits the cluster weights of blocks
+meeting the terminals. We call \(h\) the stripped table.
+
+In a parallel composition the factors have disjoint interiors, with
+corresponding terminals identified. For \(m\) identical inputs define the
+output by
+\begin{equation}\label{eq:power}
+ w^{\parallel m}_\rho =
+ q^{-r_\rho}\sum_{\pi_1\vee\cdots\vee\pi_m=\rho}
+               \prod_{j=1}^m q^{r_{\pi_j}}w_{\pi_j}.
+\end{equation}
+The join is the transitive closure of the constituent relations.
+Equation~\eqref{eq:power} follows by counting the weights of the final
+terminal components once. For the unnormalized graph masses one multiplies the right side by
+\(q^{-4(m-1)}\). For an abstract table
+\eqref{eq:power} defines an algebraic operation.
+
+\begin{theorem}[A table with a negative first covariance]\label{thm:limits}
+At \(q=1/2\), in the order~\eqref{eq:order}, put
+\[
+ w^*=(198,45,45,13,29,45,1,5,1,45,5,5,5,29,26).
+\]
+Its covariance for \(01,23\) is \(-4033/247009\).
+For every \(m\ge2\) the corresponding covariance of
+\((w^*)^{\parallel m}\) is strictly positive.
+For all \(m\ge1\) the other two disjoint pairings have positive covariance,
+and every test in Table~\ref{tab:tests} is strictly positive.
+\end{theorem}
+
+The table has total mass 497. In the order \(00,01,10,11\) the four cells
+are \(48,119,119,211\). The deficit is therefore
+\(211\cdot48-119^2=-4033\). The difficulty in Theorem~\ref{thm:limits}
+is the quantifier over all powers. An abstract table with a negative sign
+would refute the graph conjecture if its normalization lay in the closure of
+the graph tables at this \(q\), by continuity. We do not know if this holds.
+In particular \(w^*\) itself fails the premise of Theorem~\ref{thm:part}.
+
+\hdr{Relation to earlier work.}
+Liu~\cite[part on three neighbors, Theorem A]{Liu} treats a network of
+unrestricted size behind at most three exterior neighbors of the query set.
+Altes and Altes~\cite{Altes} treat a tree of vertex pairs. Our two interiors
+each have four terminals and may have edges between arbitrary internal
+vertices. The two-copy method is related to the separator comparison of
+Kuprel~\cite{Kuprel} and the chain comparisons in~\cite{Niu}.
+We use the site polynomial of~\cite[Section 3.1]{OAI} and the marked
+expansion of Liu~\cite{Liu}. The next section gives the needed graph
+arguments in full, including an exterior comparison for arbitrary marks.
+The finite certificates in this paper concern the specified eight gates.

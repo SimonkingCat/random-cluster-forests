@@ -1,0 +1,194 @@
+\section{What parallel composition cannot detect}\label{sec:powers}
+We now leave the two-network construction. The question here is whether one
+can recognize the sign of \(F\) on a single four-terminal table by testing
+its parallel powers. We specify the information being retained. In
+particular, no test assumes the desired sign of \(F\) on the first power.
+
+\subsection{The list of tests}
+Table~\ref{tab:tests} lists the quantities, all oriented to be nonnegative.
+The first seven rows give 1,375 necessary tests for graph tables. We include the last row as an additional test. Lemma~\ref{lem:mix}
+proves that row under the corresponding separate sign assumption only.
+The count is a count of tests, without any claim of linear independence.
+
+\begin{table}[ht]
+\centering\small
+\caption{The tests used at each positive parallel power of \(w^*\).
+The last column gives the largest starting exponent needed in
+\eqref{eq:abel}.}\label{tab:tests}
+\begin{tabular}{@{}p{94mm}rr@{}}
+\toprule
+Comparison & Count & Start at most\\
+\midrule
+Compatibility for incomparable partitions, \eqref{eq:cut} &60&1\\
+Free exterior comparisons, Corollary~\ref{cor:free}&24&4\\
+Triple comparisons, \eqref{eq:lower} and \eqref{eq:upper}&24&3\\
+Triple comparisons after identifying a pair&36&5\\
+One-direction comparisons, \eqref{eq:D}&24&3\\
+Single-root series coefficients, \eqref{eq:d}&135&8\\
+Marked exterior comparisons, \eqref{eq:ext}&1,072&4\\
+\midrule
+Additional two-direction comparisons, \eqref{eq:T}&12&4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the free exterior comparisons choose one of six pairs and require
+either one of the two remaining vertices, or both in one of their two
+partitions, to avoid the pair. For identification use every pair and
+apply all six triple tests on the quotient. For~\eqref{eq:D} use the
+six pairs \(e\), both orders of the remaining terminals, and both choices
+of \(d\in e\). In~\eqref{eq:T} take each of three disjoint pairings and
+each of four crossing identifications.
+
+\hdr{Single-root tests.}
+In~\eqref{eq:site}--\eqref{eq:escape} sum over boundary partitions
+\(\pi\) with weights \(h_\pi=q^{r_\pi}w_\pi\), using their blocks as the
+components. This amounts to attaching a new root to the four terminals
+only. For a graph, hidden components have already been summed with their
+factor \(q\). A common scalar cancels from \(N/L\).
+For \(\varnothing\ne A\subseteq I\), each partition \(\rho\) of \(A\)
+and \(A\subseteq U\subseteq I\), take
+\begin{equation}\label{eq:d}
+                 d_{A,\rho,U}=[x_U]\big(N_{A,\rho}(x)/L(x)\big),
+\end{equation}
+where the coefficient is taken in the quotient series at zero. There
+are \(4\cdot8+6\cdot2\cdot4+4\cdot5\cdot2+15=135\) entries.
+
+\begin{lemma}\label{lem:square}
+For any abstract table, nonnegativity of these 135 entries is equivalent
+to coefficientwise nonnegativity of all the indicated quotient series,
+including powers with repeated variables.
+\end{lemma}
+\begin{proof}
+For fixed \(A,\rho\), put \(d_U=d_{A,\rho,U}\) and \(d_U=0\) if
+\(U\) misses any point of \(A\). Since \(L(0)>0\), comparison of squarefree
+coefficients in \(N=L(N/L)\) gives the polynomial identity
+\[
+                       N(x)=\sum_U d_U x_U L(x[U]).
+\]
+Indeed both sides are multiaffine, and the coefficient of \(x_S\) on the
+right is \(\sum_{U\subseteq S}d_U[x_{S\setminus U}]L\). The singleton
+derivative identity and positivity of \(L\) on the cube remain true for
+any abstract table. The induction in~\eqref{eq:ratio} now applies verbatim
+with \(d_U\) in place of \(a^G_\rho(U)\). The converse follows by restriction.
+\end{proof}
+
+\hdr{Marked exterior tests.}
+For each \(\varnothing\ne T\subseteq M\subseteq I\) and nonempty
+\(A\subseteq I\setminus T\), choose the partition \(\rho\) in \(H\)
+as in Proposition~\ref{prop:external}. For a partition \(\pi\) let
+\(O_T(\pi)\) be the set of its connected pairs with at least one end in
+\(T\). For the observation take an upper set in these pair sets under
+inclusion. Compute the four masses for its indicator and \(H\) after
+multiplication by \(q^{-|\pi|_M}\), where \(|\pi|_M\) means the number of
+blocks in the restriction of \(\pi\) to \(M\). The test is the product
+of the marginal masses minus the joint mass times the total mass.
+
+It suffices to enumerate the nonempty antichains of nonempty observations
+that occur on \(H\), taking their upward closures in the full observation
+space. Indeed, fix the successes on \(H\). Their upward closure minimizes
+the unconditional success mass and leaves the joint mass unchanged.
+If no observation succeeds on \(H\) the comparison is automatic. If the
+empty observation succeeds the event is certain. Thus the 1,072 tests
+obtained in this way suffice for every increasing function of these
+observations, by decomposing it into threshold indicators and a constant.
+They do not include observations of arbitrary interior edges.
+
+\subsection{Certifying all positive integers}
+For the refinement order let \(\mu\) be its M\"obius function. From
+\eqref{eq:power} we obtain
+\begin{equation}\label{eq:mobius}
+ w^{\parallel m}_\rho
+  = q^{-r_\rho}\sum_{D\ord\rho}\mu(D,\rho)T_D(h)^m.
+\end{equation}
+A join refines \(D\) exactly when each factor refines \(D\). Thus
+compatibility sums multiply, and triangular inversion proves the formula.
+
+\begin{proof}[Proof of Theorem~\ref{thm:limits}]
+For \(w^*\) use the integer bases \(8T_D(h)\). The factor \(8^m\) in
+the free table is immaterial. To reproduce the calculation from the
+15 numbers, visit \(D\) in increasing rank and successively form
+\[
+ b_D(m)=(8T_D(h))^m-\sum_{E\prec D} b_E(m),\qquad
+ w_D(m)=2^{r_D}b_D(m),
+\]
+where \(E\prec D\) denotes strict refinement. Each test in
+Table~\ref{tab:tests} is a finite exponential sum
+\(p(m)=\sum_{i=1}^d c_i a_i^m\) with rational coefficients and positive
+rational bases, after equal bases have been collected. For the polynomial
+tests this follows from addition and multiplication. For~\eqref{eq:d}
+use the triangular recursion
+\[
+ d_U=\frac{[x_U]N-\sum_{\varnothing\ne J\subseteq U}
+                         ([x_J]L)d_{U\setminus J}}{L(0)} .
+\]
+Here \(L(0)=(8T_{\top}(h))^m\) is a single exponential. Division by it
+preserves the stated form.
+
+Order the bases \(a_1>\cdots>a_d>0\). At a starting integer \(s\ge1\)
+let \(A_j=\sum_{i\le j}c_i a_i^s\). For every integer \(n\ge0\),
+\begin{equation}\label{eq:abel}
+ p(s+n)=A_d a_d^n+\sum_{j=1}^{d-1} A_j(a_j^n-a_{j+1}^n).
+\end{equation}
+Thus the finite conditions \(A_j\ge0\) for all \(j\) and \(A_d>0\) give
+strict positivity at every \(m\ge s\). The verifier checks all earlier
+required values directly as rational numbers. Table~\ref{tab:tests}
+reports the maximum \(s\) for each family. The two other disjoint pairings
+pass the same test, starting the search at one.
+
+For the target determinant the check at \(m=1\) gives~\eqref{eq:F}
+with cells \(48,119,119,211\). At orders two and three the determinants
+are positive by direct substitution. At order two the covariance is
+\(180702974/192128805625\). For this determinant the partial sums in
+\eqref{eq:abel} pass at \(s=4\). This proves the assertion for the entire
+tail. All checks use exact arithmetic in \ts{powers.py}.
+\end{proof}
+
+\hdr{How much information is lost?}
+The tables \(w^*\) and \((w^*)^{\parallel 2}\) have the same pass indicators
+for the whole list at every order, since parallel powers of the second are
+the even powers of the first. A predictor using only those indicators must
+return the same value for both covariances. Its worst absolute error on
+these two examples is at least
+\[
+ \frac12\left(\frac{4033}{247009}+\frac{180702974}{192128805625}\right)
+ \simeq 0.008634 .
+\]
+The midpoint attains equality. This statement concerns the pass indicators.
+The complete numerical table determines its covariance directly.
+
+\subsection{Why use marked observations?}
+A second example distinguishes tests on the free law from the marked
+exterior comparison. In the order~\eqref{eq:order}, take
+\[
+\begin{split}
+ b={}&(166377,56347,56347,1,148051,96965,1,75001,\\[-2pt]
+      &\phantom{(}1,26950,124,75001,124,99237,199472).
+\end{split}
+\]
+The single-table determinant is \(611432\). At every positive parallel
+order \(b\) passes all 315 tests outside the marked exterior row of
+Table~\ref{tab:tests}. Its target determinant is negative at orders two
+through six and positive for all \(m\ge7\). For the latter tail
+\eqref{eq:abel} applies from 22, with orders 7 through 21 checked directly.
+Seven of the 315 sequences use the following additional certificate.
+For \(p(m)=x a^m+y b_0^m+z c^m\) with \(a>b_0>c>0,\ x>0\), set
+\(d(m)=p(m+1)-b_0p(m)\). Then
+\[
+          d(m+1)-cd(m)=x(a-b_0)(a-c)a^m>0 .
+\]
+The seven checks have \(p(1)>0\) and \(d(1)\ge0\), which suffices by induction.
+
+Now use \(M=\{0,2,3\},T=\{0\}\), the event \(0\sim1\), and require
+2 and 3 to be separate and to avoid 0. Vertex 1 is unmarked.
+Thus \(H\) consists of states \(4,10,12,14\), with only state 4 in the
+intersection. Write \(Z_M,X_M\) for the total and event masses after
+the change of weight. The weight multiplier is constant on \(H\).
+After cancelling it, the required difference in~\eqref{eq:ext} is
+\[
+ X_M(b_4+b_{10}+b_{12}+b_{14})-Z_M b_4
+   =1967942\cdot347771-4864396\cdot148051
+   =-35785534914 .
+\]
+This rules out graph realizability of \(b\), even by normalized limits.
+The corresponding difference for \(w^*\) is \(16502\).

@@ -1,0 +1,73 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[top=21mm,bottom=19mm,left=24mm,right=24mm]{geometry}
+\usepackage{fontspec,xeCJK,amsmath,xcolor,array,booktabs}
+\setmainfont{Times New Roman}
+\setCJKmainfont{Songti SC}[BoldFont={Songti SC Bold}]
+\usepackage[unicode,colorlinks=true,urlcolor=accent,pdfauthor={Junbo Niu},
+ pdftitle={随机簇连通性研究｜阶段成果导读}]{hyperref}
+\definecolor{ink}{HTML}{16364A}
+\definecolor{accent}{HTML}{00685F}
+\definecolor{muted}{HTML}{435967}
+\definecolor{clay}{HTML}{943F27}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\parthead}[2]{\par\vspace{9pt}{\fontsize{15}{20}\selectfont\color{ink}
+\textbf{\textcolor{accent}{#1}\quad #2}}\par\vspace{2pt}}
+\newcommand{\at}[1]{\textcolor{accent}{\textbf{#1}}}
+\newcommand{\thinrule}{\par\nointerlineskip\noindent\textcolor{accent}{\rule{\linewidth}{0.55pt}}\par}
+\begin{document}
+\color{ink}
+{\small \textcolor{accent}{\textbf{概率与组合数学}}\quad / \quad 研究导读
+\hfill Junbo Niu\quad 2027 年 1 月 2 日}
+\thinrule
+\vspace{6pt}
+{\fontsize{23}{31}\selectfont\bfseries 两对点的连通会互相促进吗？\par}
+\vspace{5pt}
+\fontsize{12}{18}\selectfont
+在一张随机开关的网络上，已知第一对点连通，第二对点连通的概率会不会降低？
+这是 {\c C}i{\c c}eksiz 与 Ravichandran 的猜想 6.3。本文研究 $0<q<1$ 的情形。
+\textbf{已证明一类内部大小不限的网络满足猜想。一般情形仍未解决。}
+
+\parthead{A}{真实网络中，什么条件能保证正相关？}
+取两张内部任意复杂的网络，各选出四个接点。每个测点都用两条边，分别连到左右两张网络的对应接点，共八条接线。
+\par\vspace{2pt}
+\begin{center}
+\color{muted}
+左侧接点 $a_i$\quad \textcolor{accent}{\rule[3pt]{15mm}{0.8pt}}\quad
+\textbf{测点 $i$}\quad \textcolor{accent}{\rule[3pt]{15mm}{0.8pt}}\quad 右侧接点 $b_i$
+\qquad $i=0,1,2,3$
+\end{center}
+若每一侧四个接点之间的六对直边都存在，且每条活动至少为 $2/3$，整图就满足正相关。这里的活动是模型中的边权，不能直接读成开通概率。八条接线和其他内部边的权重均可任意取正值。
+
+\parthead{B}{放宽条件以后，能证明多少？}
+如果只知道左右两张真实网络各自满足对应的正相关不等式，就可将两份独立配置中的八条接线按使用次数归类，逐类比较正负贡献。
+\par\vspace{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+\textbf{统计范围} & \textbf{已覆盖} & \textbf{尚未覆盖} & \textbf{总数}\\
+\midrule
+原有比较 & 147 & 204 & 351\\
+加入合并前后的概率比较 & \at{207} & 144 & 351\\
+\bottomrule
+\end{tabular*}
+\par\vspace{4pt}
+新增的 60 类适用于整个 $0<q<1$ 区间。这里统计的是一种切图方式下的接线类型，不能换算成原题完成率，也不能据此判断剩余各类为负。
+
+\parthead{C}{为什么把同一张表多拼几份还不够？}
+我们构造了一张记录 15 种连通状态的人工权重表，总质量为 497。它在每个正整数并联份数下，都能通过文中列出的 1,387 项检查。
+\par\vspace{4pt}
+{\fontsize{12}{18}\selectfont
+\textcolor{clay}{\textbf{单份}\quad $-4033/247009<0$}
+\hfill \textcolor{accent}{\textbf{任意两份及以上并联}\quad 协方差严格为正}}\par
+\vspace{2pt}
+这里的任意份数由公式证明。只看这些检查能否通过，推不回单份的符号。
+\textbf{还不知道真实网络能否产生这张表，因此它不能反驳原猜想。}
+
+\par\vspace{10pt}
+\textbf{下一步值得检验的事}\quad 真正的网络是否还满足某条额外不等式，能排除这张表？反过来，如果能构造出一张具有这种负相关的真实图，原猜想就会被推翻。
+\vfill
+\thinrule
+{\small\color{muted}英文预印本配套导读\hfill 第一版\quad 未经同行评审}
+\end{document}

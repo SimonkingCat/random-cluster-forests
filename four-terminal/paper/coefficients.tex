@@ -1,0 +1,286 @@
+\section{The eight gate activities}\label{sec:gates}
+\subsection{Two copies and 120 coordinates}
+For a vector \(w\) indexed by \(\PiI\), set
+\(R(w)_{ij}=w_iw_j\) for \(i\le j\). There are 120 coordinates, each
+storing the weight of one ordering. When forming a quadratic expression
+we add the two off-diagonal coefficients to this coordinate.
+For example \(F=f^{\mathsf T}R(w)\) where
+\[
+                  f_{ij}=(X_i-X_j)(Y_i-Y_j).
+\]
+Here \(X_i,Y_i\) are the readings on partition \(i\).
+Call the copies red and blue. For a gate word \(g\) let \(s=\sum_i g_i\).
+For each gate used once choose its color. A double gate is present in
+both copies. For each ordered pair of input partitions on each side form
+the resulting partition on the twelve vertices in each color. Record
+\[
+ \ind{\{11_R,00_B\}}-\ind{\{10_R,01_B\}},
+\]
+where a two-bit label gives the values of \(X,Y\) in that copy.
+One may equivalently use \(X_R(Y_R-Y_B)\), since the terms with both
+\(X\)'s equal to one cancel upon exchanging the colors.
+
+Let \(l\) count the merges caused by the gates in both colors together,
+excluding the relations already present in the input partitions.
+The integer matrix \(B_{g,l}\) sums the signed records, sorting the
+two indices on each side. The four isolated query vertices in each
+copy give \(q^8\), and each merge removes a factor \(q\). Consequently
+\begin{equation}\label{eq:raw}
+ q^{s-8}F_g=R(w_A)^{\mathsf T}M_g(q) R(w_B),
+ \qquad M_g(q)=\sum_{l=0}^{s}q^{s-l} B_{g,l}.
+\end{equation}
+As a check, restrict the input relations to the terminals with open gates,
+making all other labels singletons. If the resulting partitions in one
+color are \(u,v\), the query partition is \(u\vee v\).
+For \(b\) open gates the number of merges is
+\(b-r_u-r_v+r_{u\vee v}\). To count it, first join the queries within
+each restricted block. Exactly \(r_u+r_v-r_{u\vee v}\) of these
+relations are redundant.
+
+\subsection{A certificate for all gate words}\label{sec:cliques}
+Index the 60 unordered pairs of incomparable partitions by \(a=(D,E)\).
+Define
+\[
+ c^a_{ij}=(\ev{i\ord D}-\ev{j\ord D})
+          (\ev{i\ord E}-\ev{j\ord E}).
+\]
+Then \((c^a)^{\mathsf T}R(h)=C_{D,E}(h)\). In particular the entry
+at the pair \((D,E)\) is \(-1\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:all}]
+Parallel activities \(u,v\) combine to \((1+u)(1+v)-1\). Split off one
+edge of activity \(2/3\) on each terminal pair, putting the residual
+activity \((1+z)/(1+2/3)-1\ge0\) in the interior. Let \(h_A,h_B\)
+now denote the two residual tables with the terminal cluster factors
+omitted exactly. Both satisfy Lemma~\ref{lem:cut}.
+
+In each color sum over all subsets of the twelve split edges, giving
+weight 2 to each open edge and 3 to each closed edge. For any fixed
+coloring of the gates, start with the two input partitions and the
+four query vertices. If the final rank on these twelve vertices is \(r\),
+the remaining cluster factor is \(q^{12-r}\). Hence with \(t=q^{-1}-1\)
+\begin{equation}\label{eq:strong}
+ 3^{24}q^{-24} F_g=
+ \sum_{j=0}^{22} t^j R(h_A)^{\mathsf T} W_{g,j}R(h_B).
+\end{equation}
+The integer matrices are obtained by the signed record above with
+the additional weights 2 and 3, and a factor
+\(\binom{r_R+r_B}{j}\). The residual tables, which can depend on \(q\),
+stay outside this expansion.
+
+The certificate for every nonzero matrix \(W=W_{g,j}\) is an identity
+\begin{equation}\label{eq:cover}
+ W=P+\sum_{i,a}u_{ia}\mathbf e_i(c^a)^{\mathsf T}
+       +\sum_{a,i} v_{ai} c^a\mathbf e_i^{\mathsf T},
+ \qquad P,u,v\ \text{entrywise nonnegative}.
+\end{equation}
+Here \(\mathbf e_i\) is a coordinate vector of length 120.
+The following gives the full finite verification rule.
+
+\begin{enumerate}
+\setlength{\itemsep}{3pt}
+\item Take the lexicographically least word in each orbit. For each
+nonzero coefficient matrix, scan every row. Visit incomparable pairs
+in decreasing order of \(r_D+r_E\), breaking ties by their ordered
+indices in~\eqref{eq:order}. At a negative entry \(-b\) at \(a=(D,E)\),
+subtract \(b(c^a)^{\mathsf T}\) from that row. This sets the entry to zero.
+Perform the same operation on columns. Check every entry of the residual.
+If needed, restart with columns first.
+\item These checks include matrices that started nonnegative and certify
+5,884 of the 6,289 nonzero matrices. For each of the 405 remaining
+matrices, the file \ts{cert/joint.txt.gz} supplies both sums
+in~\eqref{eq:cover}. Multiply the matrix by the indicated positive
+denominator, at most 8. Subtract all specified rows and columns as
+integers, and test every remaining entry for nonnegativity.
+The file has 201,598 positive terms in 36 orbits.
+\end{enumerate}
+
+The verifier checks that every matrix needing the second step has
+exactly one record and that no records remain. A second enumeration
+uses the restriction formula following~\eqref{eq:raw} for these 405
+matrices. Section~\ref{sec:verify} describes the checks.
+Since both sets of comparisons are nonnegative, multiplying
+\eqref{eq:cover} by the two product vectors proves that every summand
+in~\eqref{eq:strong} is nonnegative.
+\end{proof}
+
+\hdr{A test without specified edges.}
+For the original stripped table \(h\) define
+\(m(D)=\sum_{C\in D}\binom{|C|}{2}\).
+Recover a table \(h'\) by triangular inversion from
+\begin{equation}\label{eq:strip}
+        T_D(h')=(3/5)^{m(D)}T_D(h) \qquad (D\in\PiI).
+\end{equation}
+It suffices that \(h'\ge0\) and all 60 inequalities~\eqref{eq:cut}
+hold for \(h'\), separately on each side. Indeed the six edges of activity
+\(2/3\) multiply the compatibility sum by \((5/3)^{m(D)}\), since
+only edges internal to blocks of \(D\) are allowed. This recovers \(h\)
+uniquely. The proof uses no other property of the residual tables.
+Compatibility of the original tables alone does not justify passing
+to the residual ones.
+
+\hdr{Edges within the query pairs.}
+Let \(J\) be the mass of the two crossing partitions \(02|13,03|12\)
+on the queries. Adding a direct edge of activity \(z\) on \(01\) changes
+the determinant to
+\[
+                F'=(1+z)F+(z/q)J(Z_{00}+Z_{01}).
+\]
+Indeed, when \(01\) is disconnected, merging its ends creates the second
+connection exactly on these two partitions. Thus a certified coefficient
+remains nonnegative. The same argument permits an additional edge on \(23\).
+
+\subsection{Comparing a graph to its own quotient}\label{sec:mix}
+We need inequalities that do not require the terminal cliques.
+For a triple of terminals let \(A_0,H_0\) denote the masses of the discrete and
+one-block partitions. Let \(B_i\) be the mass with \(i\) isolated and
+the other two together. Set
+\(\delta=A_0H_0-\sum_{i<j}B_iB_j\).
+For each permutation \(i,j,l\) we have
+\begin{align}
+ A_0H_0&\ge B_i(B_j+B_l),\label{eq:lower}\\
+ (1-q)\delta&\le B_i[A_0+B_i+q(H_0+B_j+B_l)].\label{eq:upper}
+\end{align}
+For~\eqref{eq:lower} apply Corollary~\ref{cor:free} to \(j\sim l\) with
+\(i\) avoiding both. It gives \(B_iZ\le(B_i+H_0)(A_0+B_i)\).
+Identifying \(i,l\) cannot reduce the probability of \(i\sim j\) by
+Corollary~\ref{cor:series}. The new mass creating that connection is
+\(B_i\) after multiplying the quotient weights by \(q\).
+Clearing the denominator gives
+\(B_i Z\ge(1-q)[H_0(A_0+B_i)-B_jB_l]\), equivalent to~\eqref{eq:upper}.
+
+For a pair \(e=\{u,v\}\), identify \(u,v\) and denote the quotient law by
+\(P_e\). To compute it, multiply the old weights by
+\(q^{\ev{u\sim v}}\) and read the events after identification.
+This convention retains a common factor \(q\) relative to true contraction.
+Use \(Z_e,X_e,Y_e,J_e\) for the resulting total, two marginal masses and
+joint mass. Unsubscripted events are evaluated before identification,
+with masses \(X_w,Y_w,J_w\).
+
+\begin{lemma}[One and two directions]\label{lem:mix}
+Let \(b,c\) be the two remaining terminals. In the quotient let \(X',Y'\)
+test the connections from the merged vertex to \(b,c\), respectively.
+For \(Y=[d\sim c]\) with either \(d\in e\),
+\begin{equation}\label{eq:D}
+                   D=ZJ_e-X_eY_w\ge0.
+\end{equation}
+If \(e\) crosses two disjoint queries \(X,Y\) whose original determinant
+is nonnegative, take \(X',Y'\) to be their images. Then
+\begin{equation}\label{eq:T}
+            T=Z_eJ_w+ZJ_e-X_wY_e-X_eY_w\ge0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The first identity to use is
+\[
+ Z_e D=Z(Z_eJ_e-X_eY_e)+X_e(ZY_e-Z_eY_w).
+\]
+The quotient queries have a common endpoint. Apply
+Corollary~\ref{cor:free} in the quotient and
+Corollary~\ref{cor:series} to the change of \(Y\).
+For the second inequality,
+\[
+ \frac{T}{ZZ_e}=\Cov_P(X,Y)+\Cov_{P_e}(X',Y')
+              +(P_e X'-PX)(P_eY'-PY).
+\]
+Both differences are nonnegative since \(e\) touches each query.
+\end{proof}
+
+For example, in word \(\ts{11111112}\) fix both copies of \(A\) at
+state 11, in which only \(03\) is joined, each with mass one.
+All quantities on the right below refer to \(B\). The contribution is
+\begin{equation}\label{eq:example}
+ \frac{q F_g}{4}=3F+Z^2\Cov_P(\ev{1\sim3},Y)+D_{03}.
+\end{equation}
+Here \(D_{03}\) uses \(b=1,c=2,d=3\).
+The \(2^7\) colorings in~\eqref{eq:raw} give this identity by collecting
+the 120 quadratic coefficients. The verifier checks the polynomial
+identity before evaluating \(q\). Swapping labels 0 and 1 gives state 12.
+The term \(D_{03}\) uses the same network on both sides of the identification.
+An arbitrary symmetric matrix of weights for two copies need not satisfy it.
+
+\subsection{Which coefficients need only the separate signs?}\label{sec:partial}
+\begin{proof}[Proof of Theorem~\ref{thm:part}]
+The vector \(f\) has 14 positive, 97 zero and 9 negative entries.
+The cone \(R\ge0,\ f^{\mathsf T}R\ge0\) has a generating list of
+\(111+14\cdot9=237\) vectors. Take each coordinate vector with
+nonnegative sign, and each sum of a positive and a negative coordinate
+vector. To decompose \(R\), match every unit of negative-coordinate mass
+with an equal amount at positive coordinates, then use singletons.
+This argument works for real weights.
+
+First enumerate the orbits for which
+\(u^{\mathsf T}B_{g,l}v\ge0\) for all \(l\) and all 237 choices of each
+of \(u,v\). Call this set \(\mathcal S\). Equation~\eqref{eq:raw} proves
+the sign throughout \(\mathcal S\). The exact test gives 147 orbits,
+including the 66 for which \(g_i+g_{4+i}\le2\) at every index.
+
+For three more words the degree of \(M_g(q)\) is three. Put
+\(x=q/(1-q)\) and write \(M_g(q)=\sum_i M_i q^i\). Then
+\[
+ N(x)=(1+x)^3M_g\big(x/(1+x)\big),\qquad
+ [x^j]N(x)=\sum_{i=0}^j\binom{3-i}{j-i}M_i.
+\]
+For each side use the 24 triple inequalities
+\eqref{eq:lower}--\eqref{eq:upper}, its own \(F\ge0\), the 24 inequalities
+\eqref{eq:D}, and the four instances of~\eqref{eq:T} for \(01,23\).
+Write the row of any such quadratic comparison as \(C(q)\), so that
+\(C(q)R(w)\ge0\). Each row is affine in \(q\).
+The allowed subtractions are therefore
+\begin{equation}\label{eq:debit}
+           c\,x^k\big(C(0)+xC(1)\big),\qquad c>0,\quad 0\le k\le2.
+\end{equation}
+After multiplication by \(R(w)\) this is \(cx^k(1+x)C(q)R(w)\ge0\).
+The endpoint rows are only interpolation data.
+
+For the first two words in Table~\ref{tab:templates} multiply \(N\)
+on the left by each generator, and subtract~\eqref{eq:debit} from the
+resulting rows as specified. For the third word \(N\) is symmetric.
+Each record subtracts~\eqref{eq:debit} from one row and its transpose
+from the corresponding column, including both diagonal contributions.
+Each subtracted quantity is a valid comparison times a nonnegative
+coordinate of the other side. In both procedures every remaining
+coefficient is nonnegative. These checks allow cancellation between
+different merge counts in~\eqref{eq:raw}.
+\begin{table}[ht]
+\centering\small
+\caption{Exact subtractions for three words. The last column counts
+scalar residual coefficients, including zeros.}\label{tab:templates}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Word&Records&Common denominator&Entries checked\\
+\midrule
+\ts{11111112}&1,917&12&113,760\\
+\ts{11111122}&2,925&27,720&113,760\\
+\ts{11121112}&1,010&6,384&57,600\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To identify the remaining consequences, replace every local pair
+\((g_i,g_{4+i})\) of sum at most two by \((1,1)\), and take the least
+word under the symmetries. Call it the parent. We justify this operation
+only for words with no isolated query. If one gate is absent, forget
+that terminal label inside its network and supply a new isolated vertex
+as the terminal. The old vertex stays inside the graph. The modified
+network has determinant zero for the given queries. Suppress the
+common free factor from the new isolated vertex. Opening its dummy gate
+always makes one merge and never changes a reading. It contributes a
+factor two from the choice of color in the normalization of~\eqref{eq:raw}.
+
+If the sole original gate had exponent two, changing it to one before
+adjoining the dummy gate preserves that normalized coefficient.
+For a query vertex in \(X\), use \(X_R(Y_R-Y_B)\). A nonzero term forces
+the sole gate open in red. Its blue copy is a leaf and cannot affect
+\(Y_B\). Use \(Y_R(X_R-X_B)\) for a vertex in \(Y\). Each step preserves
+global color symmetry, so the operation can be repeated.
+The check in \ts{specialize.py} also verifies this pullback directly,
+including multiplicities when forgetting labels coalesces two states.
+
+The parent \(\ts{11111111}\) and the three parents of
+Table~\ref{tab:templates} account for \(66,75,15,39\) orbits, respectively.
+Their union of 195 orbits intersects \(\mathcal S\) in 135. Hence
+\(195+147-135=207\) orbits are certified. An index with total greater
+than two has type \((1,2),(2,1)\) or \((2,2)\). If it is unique,
+its parent is \(\ts{11111112}\) or \(\ts{11121112}\).
+\end{proof}
